@@ -1,7 +1,7 @@
 {
   "product": "recall-radar",
-  "version": "0.1.0",
-  "generated": "2026-12-25T01:55:40.352Z",
+  "version": "0.2.0",
+  "generated": "2026-12-25T02:42:22.013Z",
   "badge": "MEASURED",
   "source": "NHTSA ODI flat files",
   "data": {
@@ -1233,6 +1233,7 @@
   },
   "watchlist": [
     {
+      "id": "HONDA-CIVIC-2013-AIR_BAGS",
       "alert": {
         "key": [
           "HONDA",
@@ -1362,9 +1363,10 @@
           }
         ]
       },
-      "trace_span": "sp_ec21217b9981"
+      "trace_span": "sp_3e783dd8152e"
     },
     {
+      "id": "JEEP-WRANGLER-2024-FUEL_PROPULSION_SYSTEM",
       "alert": {
         "key": [
           "JEEP",
@@ -1522,9 +1524,10 @@
           }
         ]
       },
-      "trace_span": "sp_88a6ea34cd2e"
+      "trace_span": "sp_1c3b9d6c92e3"
     },
     {
+      "id": "FORD-FUSIONHYBRID-2016-BACK_OVER_PREVENTION",
       "alert": {
         "key": [
           "FORD",
@@ -1690,9 +1693,10 @@
           }
         ]
       },
-      "trace_span": "sp_24cb4680ed53"
+      "trace_span": "sp_1dea222e7cf1"
     },
     {
+      "id": "FORD-FUSIONENERGI-2016-BACK_OVER_PREVENTION",
       "alert": {
         "key": [
           "FORD",
@@ -1841,9 +1845,10 @@
           }
         ]
       },
-      "trace_span": "sp_146fe82e0865"
+      "trace_span": "sp_be442c36d8ac"
     },
     {
+      "id": "TESLA-MODEL3-2019-AIR_BAGS",
       "alert": {
         "key": [
           "TESLA",
@@ -2008,9 +2013,10 @@
           }
         ]
       },
-      "trace_span": "sp_763d72681809"
+      "trace_span": "sp_40d935d53e61"
     },
     {
+      "id": "CHEVROLET-SILVERADO1500-2026-ELECTRICAL_SYSTEM",
       "alert": {
         "key": [
           "CHEVROLET",
@@ -2175,9 +2181,10 @@
           }
         ]
       },
-      "trace_span": "sp_d82fc43bd5ee"
+      "trace_span": "sp_c4ba87f9d58c"
     },
     {
+      "id": "BMW-X5-2026-ELECTRICAL_SYSTEM",
       "alert": {
         "key": [
           "BMW",
@@ -2342,9 +2349,10 @@
           }
         ]
       },
-      "trace_span": "sp_fb13e64d8f38"
+      "trace_span": "sp_13319e43698b"
     },
     {
+      "id": "FORD-EXPLORER-2026-ELECTRICAL_SYSTEM",
       "alert": {
         "key": [
           "FORD",
@@ -2515,9 +2523,10 @@
           }
         ]
       },
-      "trace_span": "sp_83e746e525b6"
+      "trace_span": "sp_99c6e57e332f"
     },
     {
+      "id": "HONDA-CRV-2026-ELECTRICAL_SYSTEM",
       "alert": {
         "key": [
           "HONDA",
@@ -2685,9 +2694,10 @@
           }
         ]
       },
-      "trace_span": "sp_2307f2f333c7"
+      "trace_span": "sp_1cda3b31115d"
     },
     {
+      "id": "VOLKSWAGEN-ATLAS-2023-BACK_OVER_PREVENTION",
       "alert": {
         "key": [
           "VOLKSWAGEN",
@@ -2853,9 +2863,10 @@
           }
         ]
       },
-      "trace_span": "sp_2d3604880fec"
+      "trace_span": "sp_9e0fb1214d15"
     },
     {
+      "id": "MAZDA-CX50-2026-ELECTRICAL_SYSTEM",
       "alert": {
         "key": [
           "MAZDA",
@@ -3013,9 +3024,10 @@
           }
         ]
       },
-      "trace_span": "sp_18eb37e16522"
+      "trace_span": "sp_42cd0757f210"
     },
     {
+      "id": "HONDA-ODYSSEY-2026-ELECTRICAL_SYSTEM",
       "alert": {
         "key": [
           "HONDA",
@@ -3179,7 +3191,7 @@
           }
         ]
       },
-      "trace_span": "sp_23269a306222"
+      "trace_span": "sp_244b9b018a65"
     }
   ],
   "brief_stats": {

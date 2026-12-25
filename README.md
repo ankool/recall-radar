@@ -27,3 +27,11 @@ see [03-build](docs/sdlc/03-build.md).
 
 Data: NHTSA ODI complaints and recalls (public domain). Personal research project; not affiliated with NHTSA or
 any manufacturer. Signals are statistical and are not findings that a defect exists.
+
+## Run it as a service (0.2)
+- **API**: read-only signals, cited briefs, a portfolio check for up to 10,000 vehicles, and the model's backtest
+  figures, with API keys and an append-only audit log. See [docs/API.md](docs/API.md).
+- **Container**: `docker build -t recall-radar .` then mount a published run at `/data`.
+- **Monthly refresh**: `.github/workflows/refresh.yml` pulls the NHTSA files, reruns the backtest, fails if any
+  eval gate fails, and opens a pull request for a person to review before publishing.
+- **Trust papers**: [model card](docs/MODEL_CARD.md) and [data provenance](docs/DATA_PROVENANCE.md).

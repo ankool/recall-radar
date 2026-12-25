@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T01:55:40.356Z",
+  "generated": "2026-12-25T02:42:22.041Z",
   "product": "recall-radar",
   "suites": [
     {
       "suite": "Backtest vs later recalls",
-      "run_id": "eval_5cb9a13c3578",
-      "git_sha": "3a4bddfdb1b7",
-      "timestamp": "2026-12-25T01:55:40.351Z",
+      "run_id": "eval_4fc6809ad5bb",
+      "git_sha": "25ef5dabc332",
+      "timestamp": "2026-12-25T02:42:22.013Z",
       "badge": "MEASURED",
       "passed": true,
       "score": 0.6917,

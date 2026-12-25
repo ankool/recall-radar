@@ -74,6 +74,17 @@ def _nice(word: str) -> str:
     return word.capitalize()
 
 
+def signal_id(key) -> str:
+    return "-".join(str(k) for k in key).replace(" ", "_").replace("/", "_")
+
+
+def signal_row(c, score: float, rank: int, briefed: bool) -> dict:
+    """One scored vehicle-component series in the current window, for the API and exports."""
+    return {"id": signal_id(c.key), "make": c.key[0], "model": c.key[1], "year": c.key[2], "component": c.key[3],
+            "month": month_label(c.month), "complaints_window": int(c.count), "prr_low": round(float(c.prr_low), 3),
+            "score": round(score, 4), "rank": rank, "briefed": briefed}
+
+
 def display_name(key, label: str) -> dict:
     make, model = (label.split("\t") + [""])[:2] if label else (key[0], key[1])
     return {"make": " ".join(_nice(w) for w in make.split()), "model": " ".join(_nice(w) for w in model.split()),
@@ -111,7 +122,7 @@ def bootstrap_lift(store, model_alerts, base_alerts, lo, hi, horizon, n=2000, se
 
 def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
         train_from: int = 2003, test_start: int = 2015, horizon: int = 36, window: int = 6,
-        min_count: int = 3, k_per_month: int = 20, watch_months: int = 3, max_briefs: int = 12,
+        min_count: int = 3, k_per_month: int = 20, watch_months: int = 3, max_briefs: int = 12, max_signals: int = 5000,
         use_llm: bool = False) -> dict:
     recall_paths = [recalls] if isinstance(recalls, str) else list(recalls)
 
@@ -217,7 +228,8 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
         watch = [Alert(c.key, c.month, c.count, 0.0, round(c.prr_low, 3), round(float(p), 4), "model")
                  for c, p in ranked if c.count >= 5][:max_briefs]
         keys = {a.key: a for a in watch}
-        sp.set(recent_alerts=len(recent), briefed=len(watch))
+        signals = [signal_row(c, float(p), i + 1, c.key in keys) for i, (c, p) in enumerate(ranked)][:max_signals]
+        sp.set(recent_alerts=len(recent), briefed=len(watch), signals=len(signals))
 
     with trace.span("build", "collect_evidence", agent="evidence", alerts=len(watch)) as sp:
         rows = defaultdict(list)
@@ -256,7 +268,7 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
                     rails.run("output", b, {"subject": subject, "odinos": ev["odinos"]}, kind="brief")
                 brief_stats["published"] += 1
                 brief_stats[mode] += 1
-                briefs.append({"alert": a.to_dict(), "alert_month": month_label(a.month), "stats": stats,
+                briefs.append({"id": signal_id(a.key), "alert": a.to_dict(), "alert_month": month_label(a.month), "stats": stats,
                                "display": disp, "brief": b,
                                "evidence": {k2: ev[k2] for k2 in ("complaints", "crashes", "fires", "injuries",
                                                                   "deaths", "terms", "subcomponents", "quotes")},
@@ -358,6 +370,11 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
         agents_reg.handoff(src, dst, item)
     with trace.span("review", "export_site_data", agent="publisher", out=out_dir):
         write_json(os.path.join(out_dir, "results.json"), results)
+        write_json(os.path.join(out_dir, "signals.json"), {
+            "product": PRODUCT, "version": __version__, "generated": results["generated"], "badge": badge.value,
+            "as_of": month_label(data_end), "window_months": window, "watch_months": watch_months,
+            "note": "Statistical signals for human review, computed the same way for every manufacturer. Not a defect finding.",
+            "signals": signals})
     agents_reg.from_trace(trace)
     export_bundle(out_dir, sdlc=sdlc, trace=trace, evals=[ev_result], guardrails=rails, agents=agents_reg)
     return results
