@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="panel.css">
 <link rel="stylesheet" href="agents-view.css">
 <link rel="stylesheet" href="styles.css">
-<script src="panel.js" data-base="data/" data-title="Recall Radar" data-video="media/walkthrough.mp4" data-poster="media/poster.jpg" defer></script>
+<script src="panel.js" data-base="data/" data-title="Recall Radar" data-video="media/walkthrough.mp4" data-poster="media/poster.jpg" data-note="Measured on public NHTSA data: 1,981,724 complaints to 2026-12." defer></script>
 <script src="agents-view.js" defer></script>
 <script src="app.js" defer></script>
 </head>
@@ -28,7 +28,6 @@
   <section aria-labelledby="h-agents">
     <div class="sechead">
       <h2 id="h-agents">The agents that run it</h2>
-      <span class="badge" id="agents-badge"></span>
     </div>
     <p class="note">An orchestrator runs nine specialist agents on every refresh. Each says how it works: code, an ML model, or an LLM. Select one to open its trace in the side panel.</p>
     <div class="avtabs" role="tablist" aria-label="Agent view">
@@ -41,7 +40,6 @@
   <section aria-labelledby="h-score">
     <div class="sechead">
       <h2 id="h-score">Backtest against recalls that were filed later</h2>
-      <span class="badge" id="score-badge"></span>
     </div>
     <p class="note" id="score-note"></p>
     <div class="grid2">
@@ -61,7 +59,6 @@
   <section aria-labelledby="h-watch">
     <div class="sechead">
       <h2 id="h-watch">Current watchlist</h2>
-      <span class="badge" id="watch-badge"></span>
     </div>
     <p class="note">The newest signals on vehicles and components with no recall filed yet, ranked by the model. Each is a statistical signal for human review, computed the same way for every manufacturer. It is not a finding that a defect exists. Use <kbd>j</kbd> and <kbd>k</kbd> to move, <kbd>Enter</kbd> to open.</p>
     <div class="tablewrap">

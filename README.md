@@ -2,7 +2,7 @@
 
 Early warning of vehicle defects from public NHTSA complaint data, backtested against recalls filed later.
 
-**Latest held-out backtest (2015 to 2026, MEASURED on 1,981,724 NHTSA complaints):** at 20 alerts a month, the
+**Latest held-out backtest (2015 to 2026, on 1,981,724 NHTSA complaints):** at 20 alerts a month, the
 walk-forward model's alerts led to a recall within 36 months **19.3%** of the time, against **14.4%** for raw
 complaint counts at the same volume (95% CI for the lift +2.1 to +7.5 points). It flagged **407** later recalls
 1 to 36 months early, against 292, with a median 10 months of warning.
@@ -22,7 +22,7 @@ left panel from the shared [agent-harness](https://github.com/ankool/agent-harne
 | 5. Review | [docs/sdlc/05-review.md](docs/sdlc/05-review.md) |
 | 6. Security | [docs/sdlc/06-security.md](docs/sdlc/06-security.md) |
 
-Quick start: `pip install -e .[dev] && pytest && python -m recall_radar demo` (synthetic, SIMULATED). Real run:
+Quick start: `pip install -e .[dev] && pytest && python -m recall_radar demo` (synthetic data). Real run:
 see [03-build](docs/sdlc/03-build.md).
 
 Data: NHTSA ODI complaints and recalls (public domain). Personal research project; not affiliated with NHTSA or

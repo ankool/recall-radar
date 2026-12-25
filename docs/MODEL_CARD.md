@@ -23,7 +23,7 @@ are redacted before any brief is written.
   year Y is trained only on months whose 36-month outcome was known by 1 January of Y.
 - Top 20 alerts a month, 12-month cooldown per series.
 
-## Results (MEASURED, held-out 2015-01 to 2026-12, alerts judged to 2023-12)
+## Results (held-out 2015-01 to 2026-12, alerts judged to 2023-12)
 | Method | Alerts | Led to a recall | Precision | Recalls flagged early | Median lead |
 |---|---|---|---|---|---|
 | Walk-forward model | 2,160 | 416 | 19.3% | 407 of 3,267 (12.5%) | 10 months |

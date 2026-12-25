@@ -27,4 +27,4 @@ team that watches raw complaint counts mostly sees the vehicles that sell the mo
 
 ## Constraints
 - Public data only: NHTSA ODI complaint and recall flat files. No employer or private data.
-- Static site, no backend, no trackers. Figures from synthetic data are labelled SIMULATED.
+- Static site, no backend, no trackers. Any synthetic data is stated once, in the side panel.

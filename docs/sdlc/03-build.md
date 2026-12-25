@@ -12,7 +12,7 @@
 | `brief.py` | Claude structured-output writer and the offline writer. |
 | `rails.py` | Seven guardrails on the shared harness. |
 | `pipeline.py` | The run, traced span by span, exported for the site. |
-| `synth.py` | NHTSA-format synthetic data with fictional makes for tests and the SIMULATED demo. |
+| `synth.py` | NHTSA-format synthetic data with fictional makes for tests and the demo. |
 
 Run it:
 ```

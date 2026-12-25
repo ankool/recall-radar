@@ -5,7 +5,7 @@ Taxonomy mapping, PRR math, ingest of the real layout (via synthetic files), red
 truncated data, no make in feature names, every guardrail blocking a bad brief, and the pipeline end to end.
 
 ## Eval suite (`site/data/evals.json`, shown in the left panel)
-| Case | Threshold | Latest (MEASURED) |
+| Case | Threshold | Latest |
 |---|---|---|
 | precision_beats_count_baseline | baseline precision, 14.4% | 19.3% |
 | coverage_beats_count_baseline | baseline coverage, 8.9% (292 of 3,267) | 12.5% (407 of 3,267) |
