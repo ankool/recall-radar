@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T00:10:15.756Z",
+  "generated": "2026-12-25T01:55:40.356Z",
   "product": "recall-radar",
   "rails": [
     {
@@ -90,7 +90,7 @@
   ],
   "recent": [
     {
-      "at": "2026-12-25T00:10:15.723Z",
+      "at": "2026-12-25T01:55:40.306Z",
       "rail": "pii_redacted",
       "side": "input",
       "verdict": "warn",
@@ -98,7 +98,7 @@
       "subject": "2024 JEEP WRANGLER / FUEL/PROPULSION SYSTEM"
     },
     {
-      "at": "2026-12-25T00:10:15.726Z",
+      "at": "2026-12-25T01:55:40.312Z",
       "rail": "pii_redacted",
       "side": "input",
       "verdict": "warn",

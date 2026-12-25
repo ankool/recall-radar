@@ -28,6 +28,7 @@ DOCS = "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/"
 def build_agents(llm_on: bool) -> AgentRegistry:
     reg = AgentRegistry(PRODUCT, "Run Orchestrator",
                         "Plans the run, starts each agent when its inputs are ready, and records every gate")
+    reg.set_sdlc_orchestrator("Claude Code (Opus 5.5)", "One Claude Code session ran all six AI-SDLC stages, with a person reviewing each gate")
     reg.add("steward", "Data Steward", "Streams NHTSA complaint and recall files, maps component names, checks the layout",
             glyph="DS")
     reg.add("miner", "Signal Miner", "Builds monthly candidates and 18 features from data received by each month",

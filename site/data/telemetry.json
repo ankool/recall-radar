@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-25T01:50:37.934Z",
+  "generated": "2026-12-25T01:55:40.356Z",
   "product": "recall-radar",
-  "run_id": "run_dff1b3402e13",
-  "badge": "SIMULATED",
-  "started": "2026-12-25T01:50:32.444Z",
+  "run_id": "run_ccbe25790066",
+  "badge": "MEASURED",
+  "started": "2026-12-25T01:52:40.376Z",
   "summary": {
     "totals": {
-      "spans": 55,
+      "spans": 58,
       "errors": 0,
       "input_tokens": 0,
       "output_tokens": 0,
-      "duration_ms": 5483.559,
+      "duration_ms": 179946.578,
       "cost_usd": 0.0
     },
     "by_stage": {
       "build": {
         "spans": 17,
         "errors": 0,
-        "duration_ms": 974.19,
+        "duration_ms": 86207.094,
         "input_tokens": 0,
         "output_tokens": 0,
         "cost_usd": 0.0
@@ -26,15 +26,15 @@
       "testing": {
         "spans": 3,
         "errors": 0,
-        "duration_ms": 385.084,
+        "duration_ms": 39894.285,
         "input_tokens": 0,
         "output_tokens": 0,
         "cost_usd": 0.0
       },
       "design": {
-        "spans": 10,
+        "spans": 13,
         "errors": 0,
-        "duration_ms": 4119.702,
+        "duration_ms": 53836.056,
         "input_tokens": 0,
         "output_tokens": 0,
         "cost_usd": 0.0
@@ -42,7 +42,7 @@
       "security": {
         "spans": 24,
         "errors": 0,
-        "duration_ms": 1.404,
+        "duration_ms": 5.133,
         "input_tokens": 0,
         "output_tokens": 0,
         "cost_usd": 0.0
@@ -50,7 +50,7 @@
       "review": {
         "spans": 1,
         "errors": 0,
-        "duration_ms": 3.179,
+        "duration_ms": 4.01,
         "input_tokens": 0,
         "output_tokens": 0,
         "cost_usd": 0.0
@@ -59,13 +59,13 @@
   },
   "spans": [
     {
-      "id": "sp_fb929c8d74cf",
+      "id": "sp_af031239daff",
       "name": "ingest_complaints",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:32.444Z",
-      "end": "2026-12-25T01:50:32.887Z",
-      "duration_ms": 442.755,
+      "start": "2026-12-25T01:52:40.376Z",
+      "end": "2026-12-25T01:53:24.818Z",
+      "duration_ms": 44441.942,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -74,21 +74,21 @@
       "model": null,
       "attrs": {
         "agent": "steward",
-        "source": "FLAT_CMPL.txt",
-        "complaints": 48241,
-        "series": 6991,
-        "first": "2008-01",
-        "last": "2024-12"
+        "source": "FLAT_CMPL.zip",
+        "complaints": 1981724,
+        "series": 187233,
+        "first": "1995-01",
+        "last": "2026-12"
       }
     },
     {
-      "id": "sp_a6989ad513fe",
+      "id": "sp_36592cbcd829",
       "name": "ingest_recalls",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:32.887Z",
-      "end": "2026-12-25T01:50:32.888Z",
-      "duration_ms": 0.824,
+      "start": "2026-12-25T01:53:24.818Z",
+      "end": "2026-12-25T01:53:29.658Z",
+      "duration_ms": 4839.85,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -97,19 +97,19 @@
       "model": null,
       "attrs": {
         "agent": "steward",
-        "source": "FLAT_RCL.txt",
-        "recall_rows": 142,
-        "recalled_series": 141
+        "source": "FLAT_RCL_PRE_2010.zip, FLAT_RCL_POST_2010.zip",
+        "recall_rows": 248259,
+        "recalled_series": 108162
       }
     },
     {
-      "id": "sp_87eea947c612",
+      "id": "sp_52b34ada08f4",
       "name": "layout_check",
       "stage": "testing",
       "parent_id": null,
-      "start": "2026-12-25T01:50:32.888Z",
-      "end": "2026-12-25T01:50:32.900Z",
-      "duration_ms": 12.645,
+      "start": "2026-12-25T01:53:29.658Z",
+      "end": "2026-12-25T01:53:29.688Z",
+      "duration_ms": 30.476,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -122,13 +122,13 @@
       }
     },
     {
-      "id": "sp_3c9df06c358a",
+      "id": "sp_356f82a536be",
       "name": "candidate_features",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:32.900Z",
-      "end": "2026-12-25T01:50:33.078Z",
-      "duration_ms": 177.95,
+      "start": "2026-12-25T01:53:29.689Z",
+      "end": "2026-12-25T01:53:41.704Z",
+      "duration_ms": 12015.473,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -139,18 +139,41 @@
         "agent": "miner",
         "window": 6,
         "min_count": 3,
-        "candidates": 6769,
+        "candidates": 539629,
         "features": 18
       }
     },
     {
-      "id": "sp_c4a379cd1648",
+      "id": "sp_5f9d6403af5b",
+      "name": "train_model_2015",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:53:41.729Z",
+      "end": "2026-12-25T01:53:44.794Z",
+      "duration_ms": 3064.637,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2011-12",
+        "rows": 159604,
+        "positives": 10177,
+        "iterations": 300,
+        "scored": 33307
+      }
+    },
+    {
+      "id": "sp_f58db219b006",
       "name": "train_model_2016",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:33.079Z",
-      "end": "2026-12-25T01:50:33.878Z",
-      "duration_ms": 799.589,
+      "start": "2026-12-25T01:53:44.794Z",
+      "end": "2026-12-25T01:53:47.325Z",
+      "duration_ms": 2530.871,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -160,20 +183,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2012-12",
-        "rows": 472,
-        "positives": 89,
+        "rows": 180791,
+        "positives": 12510,
         "iterations": 300,
-        "scored": 389
+        "scored": 26237
       }
     },
     {
-      "id": "sp_994a5cd1bea0",
+      "id": "sp_79d2422777da",
       "name": "train_model_2017",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:33.878Z",
-      "end": "2026-12-25T01:50:33.973Z",
-      "duration_ms": 94.683,
+      "start": "2026-12-25T01:53:47.325Z",
+      "end": "2026-12-25T01:53:50.111Z",
+      "duration_ms": 2785.976,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -183,20 +206,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2013-12",
-        "rows": 724,
-        "positives": 154,
+        "rows": 205706,
+        "positives": 15626,
         "iterations": 300,
-        "scored": 483
+        "scored": 22928
       }
     },
     {
-      "id": "sp_01ce35e8d665",
+      "id": "sp_73c065629a6f",
       "name": "train_model_2018",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:33.973Z",
-      "end": "2026-12-25T01:50:34.084Z",
-      "duration_ms": 110.324,
+      "start": "2026-12-25T01:53:50.111Z",
+      "end": "2026-12-25T01:53:53.650Z",
+      "duration_ms": 3538.556,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -206,20 +229,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2014-12",
-        "rows": 1040,
-        "positives": 219,
+        "rows": 242278,
+        "positives": 18364,
         "iterations": 300,
-        "scored": 461
+        "scored": 24478
       }
     },
     {
-      "id": "sp_d03d7e7f0e19",
+      "id": "sp_18e790e30b8f",
       "name": "train_model_2019",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:34.084Z",
-      "end": "2026-12-25T01:50:34.262Z",
-      "duration_ms": 178.206,
+      "start": "2026-12-25T01:53:53.650Z",
+      "end": "2026-12-25T01:53:57.130Z",
+      "duration_ms": 3479.996,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -229,20 +252,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2015-12",
-        "rows": 1381,
-        "positives": 263,
-        "iterations": 222,
-        "scored": 446
+        "rows": 275585,
+        "positives": 20615,
+        "iterations": 300,
+        "scored": 28836
       }
     },
     {
-      "id": "sp_53e83122963c",
+      "id": "sp_2e007068527f",
       "name": "train_model_2020",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:34.262Z",
-      "end": "2026-12-25T01:50:34.386Z",
-      "duration_ms": 124.087,
+      "start": "2026-12-25T01:53:57.130Z",
+      "end": "2026-12-25T01:54:00.532Z",
+      "duration_ms": 3401.945,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -252,20 +275,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2016-12",
-        "rows": 1770,
-        "positives": 344,
-        "iterations": 180,
-        "scored": 601
+        "rows": 301822,
+        "positives": 22292,
+        "iterations": 300,
+        "scored": 24268
       }
     },
     {
-      "id": "sp_fafc754083ff",
+      "id": "sp_1465e45e88cd",
       "name": "train_model_2021",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:34.386Z",
-      "end": "2026-12-25T01:50:34.656Z",
-      "duration_ms": 270.175,
+      "start": "2026-12-25T01:54:00.532Z",
+      "end": "2026-12-25T01:54:04.582Z",
+      "duration_ms": 4050.244,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -275,20 +298,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2017-12",
-        "rows": 2253,
-        "positives": 438,
+        "rows": 324750,
+        "positives": 23958,
         "iterations": 300,
-        "scored": 655
+        "scored": 19247
       }
     },
     {
-      "id": "sp_1b4f6d7e678b",
+      "id": "sp_ba7e2b7cfe8f",
       "name": "train_model_2022",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:34.656Z",
-      "end": "2026-12-25T01:50:34.896Z",
-      "duration_ms": 239.806,
+      "start": "2026-12-25T01:54:04.582Z",
+      "end": "2026-12-25T01:54:09.097Z",
+      "duration_ms": 4514.564,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -298,20 +321,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2018-12",
-        "rows": 2714,
-        "positives": 529,
-        "iterations": 214,
-        "scored": 755
+        "rows": 349228,
+        "positives": 26156,
+        "iterations": 300,
+        "scored": 17531
       }
     },
     {
-      "id": "sp_eba61bec5105",
+      "id": "sp_f23e4a646287",
       "name": "train_model_2023",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:34.896Z",
-      "end": "2026-12-25T01:50:35.171Z",
-      "duration_ms": 274.741,
+      "start": "2026-12-25T01:54:09.097Z",
+      "end": "2026-12-25T01:54:13.807Z",
+      "duration_ms": 4709.306,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -321,20 +344,20 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2019-12",
-        "rows": 3160,
-        "positives": 608,
-        "iterations": 226,
-        "scored": 818
+        "rows": 378064,
+        "positives": 28311,
+        "iterations": 300,
+        "scored": 21768
       }
     },
     {
-      "id": "sp_6fa98db8513b",
+      "id": "sp_12d76e3e108c",
       "name": "train_model_2024",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:35.171Z",
-      "end": "2026-12-25T01:50:35.536Z",
-      "duration_ms": 365.309,
+      "start": "2026-12-25T01:54:13.807Z",
+      "end": "2026-12-25T01:54:18.730Z",
+      "duration_ms": 4922.877,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -344,20 +367,66 @@
       "attrs": {
         "agent": "trainer",
         "train_until": "2020-12",
-        "rows": 3761,
-        "positives": 728,
+        "rows": 402332,
+        "positives": 30038,
         "iterations": 300,
-        "scored": 780
+        "scored": 22790
       }
     },
     {
-      "id": "sp_fa611ccd8ae7",
+      "id": "sp_de65a9862f91",
+      "name": "train_model_2025",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:54:18.730Z",
+      "end": "2026-12-25T01:54:24.041Z",
+      "duration_ms": 5311.369,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2021-12",
+        "rows": 421579,
+        "positives": 31673,
+        "iterations": 300,
+        "scored": 25990
+      }
+    },
+    {
+      "id": "sp_44ce152975a9",
+      "name": "train_model_2026",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:54:24.041Z",
+      "end": "2026-12-25T01:54:29.411Z",
+      "duration_ms": 5369.89,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2022-12",
+        "rows": 439110,
+        "positives": 33026,
+        "iterations": 300,
+        "scored": 29971
+      }
+    },
+    {
+      "id": "sp_d5ab0c4c1267",
       "name": "backtest_held_out",
       "stage": "testing",
       "parent_id": null,
-      "start": "2026-12-25T01:50:35.536Z",
-      "end": "2026-12-25T01:50:35.690Z",
-      "duration_ms": 153.739,
+      "start": "2026-12-25T01:54:29.411Z",
+      "end": "2026-12-25T01:54:48.287Z",
+      "duration_ms": 18875.39,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -366,28 +435,28 @@
       "model": null,
       "attrs": {
         "agent": "judge",
-        "period": "2016-01..2024-12",
-        "k_per_month": 4,
-        "model_precision": 0.2639,
-        "prr_precision": 0.2604,
-        "count_precision": 0.2535,
-        "model_coverage": 0.8602,
-        "prr_coverage": 0.871,
-        "count_coverage": 0.8495,
+        "period": "2015-01..2026-12",
+        "k_per_month": 20,
+        "model_precision": 0.1926,
+        "prr_precision": 0.1245,
+        "count_precision": 0.144,
+        "model_coverage": 0.1246,
+        "prr_coverage": 0.0781,
+        "count_coverage": 0.0894,
         "lift_ci": [
-          -0.0486,
-          0.066
+          0.0208,
+          0.075
         ]
       }
     },
     {
-      "id": "sp_71197396388c",
+      "id": "sp_60061b70ae8a",
       "name": "no_lookahead_check",
       "stage": "testing",
       "parent_id": null,
-      "start": "2026-12-25T01:50:35.690Z",
-      "end": "2026-12-25T01:50:35.909Z",
-      "duration_ms": 218.7,
+      "start": "2026-12-25T01:54:48.287Z",
+      "end": "2026-12-25T01:55:09.275Z",
+      "duration_ms": 20988.419,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -396,20 +465,20 @@
       "model": null,
       "attrs": {
         "agent": "judge",
-        "cut": "2020-06",
-        "rows_full": 2067,
-        "rows_truncated": 2067,
+        "cut": "2020-12",
+        "rows_full": 160054,
+        "rows_truncated": 160054,
         "identical": true
       }
     },
     {
-      "id": "sp_a4454662590b",
+      "id": "sp_8f279dc04601",
       "name": "train_model_current",
       "stage": "design",
       "parent_id": null,
-      "start": "2026-12-25T01:50:35.909Z",
-      "end": "2026-12-25T01:50:37.572Z",
-      "duration_ms": 1662.782,
+      "start": "2026-12-25T01:55:09.275Z",
+      "end": "2026-12-25T01:55:15.431Z",
+      "duration_ms": 6155.825,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -418,21 +487,21 @@
       "model": null,
       "attrs": {
         "agent": "scout",
-        "train_until": "2021-12",
-        "rows": 4416,
-        "positives": 884,
-        "iterations": 292,
+        "train_until": "2023-12",
+        "rows": 460878,
+        "positives": 34703,
+        "iterations": 300,
         "top_feature": "group_base_rate"
       }
     },
     {
-      "id": "sp_a16c4f1c73c7",
+      "id": "sp_bde7eeba90b5",
       "name": "watchlist",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.572Z",
-      "end": "2026-12-25T01:50:37.576Z",
-      "duration_ms": 4.117,
+      "start": "2026-12-25T01:55:15.431Z",
+      "end": "2026-12-25T01:55:15.489Z",
+      "duration_ms": 58.094,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -441,18 +510,18 @@
       "model": null,
       "attrs": {
         "agent": "scout",
-        "recent_alerts": 209,
+        "recent_alerts": 7911,
         "briefed": 12
       }
     },
     {
-      "id": "sp_f06ac2e4d0c5",
+      "id": "sp_45188ec83e23",
       "name": "collect_evidence",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.576Z",
-      "end": "2026-12-25T01:50:37.919Z",
-      "duration_ms": 342.144,
+      "start": "2026-12-25T01:55:15.489Z",
+      "end": "2026-12-25T01:55:40.293Z",
+      "duration_ms": 24803.955,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -462,17 +531,17 @@
       "attrs": {
         "agent": "evidence",
         "alerts": 12,
-        "narratives": 307
+        "narratives": 236
       }
     },
     {
-      "id": "sp_ed481f461202",
+      "id": "sp_e476d7ebb56e",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_887b918093a3",
-      "start": "2026-12-25T01:50:37.919Z",
-      "end": "2026-12-25T01:50:37.919Z",
-      "duration_ms": 0.067,
+      "parent_id": "sp_ec21217b9981",
+      "start": "2026-12-25T01:55:40.294Z",
+      "end": "2026-12-25T01:55:40.294Z",
+      "duration_ms": 0.197,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -481,17 +550,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2021 CASCADE CA2X / SEAT BELTS"
+        "subject": "2013 HONDA CIVIC / AIR BAGS"
       }
     },
     {
-      "id": "sp_8722b9791c37",
+      "id": "sp_20c29f918d69",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_887b918093a3",
-      "start": "2026-12-25T01:50:37.919Z",
-      "end": "2026-12-25T01:50:37.919Z",
-      "duration_ms": 0.077,
+      "parent_id": "sp_ec21217b9981",
+      "start": "2026-12-25T01:55:40.294Z",
+      "end": "2026-12-25T01:55:40.294Z",
+      "duration_ms": 0.182,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -500,17 +569,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2021 CASCADE CA2X / SEAT BELTS"
+        "subject": "2013 HONDA CIVIC / AIR BAGS"
       }
     },
     {
-      "id": "sp_887b918093a3",
+      "id": "sp_ec21217b9981",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.919Z",
-      "end": "2026-12-25T01:50:37.919Z",
-      "duration_ms": 0.739,
+      "start": "2026-12-25T01:55:40.293Z",
+      "end": "2026-12-25T01:55:40.295Z",
+      "duration_ms": 1.211,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -519,17 +588,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2021 CASCADE CA2X / SEAT BELTS"
+        "subject": "2013 HONDA CIVIC / AIR BAGS"
       }
     },
     {
-      "id": "sp_afc40edbb8d2",
+      "id": "sp_958c8f66478f",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_7e194c08ebe0",
-      "start": "2026-12-25T01:50:37.920Z",
-      "end": "2026-12-25T01:50:37.920Z",
-      "duration_ms": 0.044,
+      "parent_id": "sp_88a6ea34cd2e",
+      "start": "2026-12-25T01:55:40.305Z",
+      "end": "2026-12-25T01:55:40.306Z",
+      "duration_ms": 0.386,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -538,17 +607,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2016 HALCYON HA4L / VEHICLE SPEED CONTROL"
+        "subject": "2024 JEEP WRANGLER / FUEL/PROPULSION SYSTEM"
       }
     },
     {
-      "id": "sp_c7a8f6641764",
+      "id": "sp_624227948b57",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_7e194c08ebe0",
-      "start": "2026-12-25T01:50:37.920Z",
-      "end": "2026-12-25T01:50:37.920Z",
-      "duration_ms": 0.076,
+      "parent_id": "sp_88a6ea34cd2e",
+      "start": "2026-12-25T01:55:40.306Z",
+      "end": "2026-12-25T01:55:40.306Z",
+      "duration_ms": 0.117,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -557,17 +626,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2016 HALCYON HA4L / VEHICLE SPEED CONTROL"
+        "subject": "2024 JEEP WRANGLER / FUEL/PROPULSION SYSTEM"
       }
     },
     {
-      "id": "sp_7e194c08ebe0",
+      "id": "sp_88a6ea34cd2e",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.919Z",
-      "end": "2026-12-25T01:50:37.920Z",
-      "duration_ms": 0.59,
+      "start": "2026-12-25T01:55:40.295Z",
+      "end": "2026-12-25T01:55:40.306Z",
+      "duration_ms": 11.483,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -576,17 +645,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2016 HALCYON HA4L / VEHICLE SPEED CONTROL"
+        "subject": "2024 JEEP WRANGLER / FUEL/PROPULSION SYSTEM"
       }
     },
     {
-      "id": "sp_e1c656a105b6",
+      "id": "sp_dc01201ca62e",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_cb89c05d1e20",
-      "start": "2026-12-25T01:50:37.920Z",
-      "end": "2026-12-25T01:50:37.920Z",
-      "duration_ms": 0.045,
+      "parent_id": "sp_24cb4680ed53",
+      "start": "2026-12-25T01:55:40.307Z",
+      "end": "2026-12-25T01:55:40.307Z",
+      "duration_ms": 0.287,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -595,17 +664,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2022 CASCADE CA4X / VISIBILITY"
+        "subject": "2016 FORD FUSIONHYBRID / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_daf0b3fbeecb",
+      "id": "sp_3fa877ee557c",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_cb89c05d1e20",
-      "start": "2026-12-25T01:50:37.920Z",
-      "end": "2026-12-25T01:50:37.921Z",
-      "duration_ms": 0.07,
+      "parent_id": "sp_24cb4680ed53",
+      "start": "2026-12-25T01:55:40.307Z",
+      "end": "2026-12-25T01:55:40.307Z",
+      "duration_ms": 0.104,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -614,17 +683,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2022 CASCADE CA4X / VISIBILITY"
+        "subject": "2016 FORD FUSIONHYBRID / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_cb89c05d1e20",
+      "id": "sp_24cb4680ed53",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.920Z",
-      "end": "2026-12-25T01:50:37.921Z",
-      "duration_ms": 0.565,
+      "start": "2026-12-25T01:55:40.306Z",
+      "end": "2026-12-25T01:55:40.308Z",
+      "duration_ms": 1.434,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -633,17 +702,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2022 CASCADE CA4X / VISIBILITY"
+        "subject": "2016 FORD FUSIONHYBRID / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_bcd0c4726641",
+      "id": "sp_1443c59e2f91",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_87b6de2a84bb",
-      "start": "2026-12-25T01:50:37.921Z",
-      "end": "2026-12-25T01:50:37.921Z",
-      "duration_ms": 0.039,
+      "parent_id": "sp_146fe82e0865",
+      "start": "2026-12-25T01:55:40.308Z",
+      "end": "2026-12-25T01:55:40.309Z",
+      "duration_ms": 0.27,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -652,17 +721,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2018 AURELIA AU4S / SUSPENSION"
+        "subject": "2016 FORD FUSIONENERGI / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_370351aeb27e",
+      "id": "sp_83b769d88d0d",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_87b6de2a84bb",
-      "start": "2026-12-25T01:50:37.921Z",
-      "end": "2026-12-25T01:50:37.921Z",
-      "duration_ms": 0.064,
+      "parent_id": "sp_146fe82e0865",
+      "start": "2026-12-25T01:55:40.309Z",
+      "end": "2026-12-25T01:55:40.309Z",
+      "duration_ms": 0.102,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -671,17 +740,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2018 AURELIA AU4S / SUSPENSION"
+        "subject": "2016 FORD FUSIONENERGI / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_87b6de2a84bb",
+      "id": "sp_146fe82e0865",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.921Z",
-      "end": "2026-12-25T01:50:37.921Z",
-      "duration_ms": 0.327,
+      "start": "2026-12-25T01:55:40.308Z",
+      "end": "2026-12-25T01:55:40.309Z",
+      "duration_ms": 1.394,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -690,17 +759,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2018 AURELIA AU4S / SUSPENSION"
+        "subject": "2016 FORD FUSIONENERGI / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_15654221527b",
+      "id": "sp_7c352dbe214e",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_d412eef2a80b",
-      "start": "2026-12-25T01:50:37.921Z",
-      "end": "2026-12-25T01:50:37.921Z",
-      "duration_ms": 0.038,
+      "parent_id": "sp_763d72681809",
+      "start": "2026-12-25T01:55:40.312Z",
+      "end": "2026-12-25T01:55:40.312Z",
+      "duration_ms": 0.377,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -709,17 +778,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2021 CASCADE CA4X / FUEL/PROPULSION SYSTEM"
+        "subject": "2019 TESLA MODEL3 / AIR BAGS"
       }
     },
     {
-      "id": "sp_921609dda6f5",
+      "id": "sp_2cd08e501593",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_d412eef2a80b",
-      "start": "2026-12-25T01:50:37.921Z",
-      "end": "2026-12-25T01:50:37.921Z",
-      "duration_ms": 0.066,
+      "parent_id": "sp_763d72681809",
+      "start": "2026-12-25T01:55:40.312Z",
+      "end": "2026-12-25T01:55:40.312Z",
+      "duration_ms": 0.098,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -728,17 +797,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2021 CASCADE CA4X / FUEL/PROPULSION SYSTEM"
+        "subject": "2019 TESLA MODEL3 / AIR BAGS"
       }
     },
     {
-      "id": "sp_d412eef2a80b",
+      "id": "sp_763d72681809",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.921Z",
-      "end": "2026-12-25T01:50:37.922Z",
-      "duration_ms": 0.968,
+      "start": "2026-12-25T01:55:40.309Z",
+      "end": "2026-12-25T01:55:40.312Z",
+      "duration_ms": 3.225,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -747,17 +816,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2021 CASCADE CA4X / FUEL/PROPULSION SYSTEM"
+        "subject": "2019 TESLA MODEL3 / AIR BAGS"
       }
     },
     {
-      "id": "sp_dc2d9bc4e409",
+      "id": "sp_0b88a1fe87f1",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_3de7e54c4978",
-      "start": "2026-12-25T01:50:37.922Z",
-      "end": "2026-12-25T01:50:37.922Z",
-      "duration_ms": 0.047,
+      "parent_id": "sp_d82fc43bd5ee",
+      "start": "2026-12-25T01:55:40.317Z",
+      "end": "2026-12-25T01:55:40.317Z",
+      "duration_ms": 0.365,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -766,17 +835,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2021 GALE GA2S / STRUCTURE"
+        "subject": "2026 CHEVROLET SILVERADO1500 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_fbd374836d89",
+      "id": "sp_c56fc62880f2",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_3de7e54c4978",
-      "start": "2026-12-25T01:50:37.922Z",
-      "end": "2026-12-25T01:50:37.922Z",
-      "duration_ms": 0.069,
+      "parent_id": "sp_d82fc43bd5ee",
+      "start": "2026-12-25T01:55:40.317Z",
+      "end": "2026-12-25T01:55:40.317Z",
+      "duration_ms": 0.104,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -785,17 +854,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2021 GALE GA2S / STRUCTURE"
+        "subject": "2026 CHEVROLET SILVERADO1500 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_3de7e54c4978",
+      "id": "sp_d82fc43bd5ee",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.922Z",
-      "end": "2026-12-25T01:50:37.922Z",
-      "duration_ms": 0.419,
+      "start": "2026-12-25T01:55:40.312Z",
+      "end": "2026-12-25T01:55:40.317Z",
+      "duration_ms": 5.019,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -804,17 +873,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2021 GALE GA2S / STRUCTURE"
+        "subject": "2026 CHEVROLET SILVERADO1500 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_69a03f651e05",
+      "id": "sp_0d17c7e45243",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_cbb4ad5cbc8c",
-      "start": "2026-12-25T01:50:37.923Z",
-      "end": "2026-12-25T01:50:37.923Z",
-      "duration_ms": 0.065,
+      "parent_id": "sp_fb13e64d8f38",
+      "start": "2026-12-25T01:55:40.319Z",
+      "end": "2026-12-25T01:55:40.320Z",
+      "duration_ms": 0.319,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -823,17 +892,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2022 FJORD FJ6T / STEERING"
+        "subject": "2026 BMW X5 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_5f40b30d314e",
+      "id": "sp_7b722d295415",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_cbb4ad5cbc8c",
-      "start": "2026-12-25T01:50:37.923Z",
-      "end": "2026-12-25T01:50:37.923Z",
-      "duration_ms": 0.064,
+      "parent_id": "sp_fb13e64d8f38",
+      "start": "2026-12-25T01:55:40.320Z",
+      "end": "2026-12-25T01:55:40.320Z",
+      "duration_ms": 0.106,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -842,17 +911,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2022 FJORD FJ6T / STEERING"
+        "subject": "2026 BMW X5 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_cbb4ad5cbc8c",
+      "id": "sp_fb13e64d8f38",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.922Z",
-      "end": "2026-12-25T01:50:37.923Z",
-      "duration_ms": 0.542,
+      "start": "2026-12-25T01:55:40.317Z",
+      "end": "2026-12-25T01:55:40.320Z",
+      "duration_ms": 2.677,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -861,17 +930,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2022 FJORD FJ6T / STEERING"
+        "subject": "2026 BMW X5 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_665340e3f39e",
+      "id": "sp_39c1d0662dec",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_a02b399a883d",
-      "start": "2026-12-25T01:50:37.923Z",
-      "end": "2026-12-25T01:50:37.923Z",
-      "duration_ms": 0.04,
+      "parent_id": "sp_83e746e525b6",
+      "start": "2026-12-25T01:55:40.323Z",
+      "end": "2026-12-25T01:55:40.323Z",
+      "duration_ms": 0.301,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -880,17 +949,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2012 FJORD FJ1X / VISIBILITY"
+        "subject": "2026 FORD EXPLORER / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_a28efe323d98",
+      "id": "sp_8eaba872b780",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_a02b399a883d",
-      "start": "2026-12-25T01:50:37.923Z",
-      "end": "2026-12-25T01:50:37.923Z",
-      "duration_ms": 0.064,
+      "parent_id": "sp_83e746e525b6",
+      "start": "2026-12-25T01:55:40.323Z",
+      "end": "2026-12-25T01:55:40.323Z",
+      "duration_ms": 0.101,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -899,17 +968,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2012 FJORD FJ1X / VISIBILITY"
+        "subject": "2026 FORD EXPLORER / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_a02b399a883d",
+      "id": "sp_83e746e525b6",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.923Z",
-      "end": "2026-12-25T01:50:37.923Z",
-      "duration_ms": 0.564,
+      "start": "2026-12-25T01:55:40.320Z",
+      "end": "2026-12-25T01:55:40.323Z",
+      "duration_ms": 3.523,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -918,17 +987,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2012 FJORD FJ1X / VISIBILITY"
+        "subject": "2026 FORD EXPLORER / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_b59d24c4b84b",
+      "id": "sp_7be196de54ba",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_0af5488210dd",
-      "start": "2026-12-25T01:50:37.924Z",
-      "end": "2026-12-25T01:50:37.924Z",
-      "duration_ms": 0.065,
+      "parent_id": "sp_2307f2f333c7",
+      "start": "2026-12-25T01:55:40.328Z",
+      "end": "2026-12-25T01:55:40.328Z",
+      "duration_ms": 0.288,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -937,17 +1006,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2022 DRAKON DR4T / AIR BAGS"
+        "subject": "2026 HONDA CRV / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_e9521aeb0e68",
+      "id": "sp_32bfe87b5615",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_0af5488210dd",
-      "start": "2026-12-25T01:50:37.924Z",
-      "end": "2026-12-25T01:50:37.924Z",
-      "duration_ms": 0.067,
+      "parent_id": "sp_2307f2f333c7",
+      "start": "2026-12-25T01:55:40.328Z",
+      "end": "2026-12-25T01:55:40.329Z",
+      "duration_ms": 0.107,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -956,17 +1025,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2022 DRAKON DR4T / AIR BAGS"
+        "subject": "2026 HONDA CRV / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_0af5488210dd",
+      "id": "sp_2307f2f333c7",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.923Z",
-      "end": "2026-12-25T01:50:37.924Z",
-      "duration_ms": 0.412,
+      "start": "2026-12-25T01:55:40.324Z",
+      "end": "2026-12-25T01:55:40.329Z",
+      "duration_ms": 5.079,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -975,17 +1044,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2022 DRAKON DR4T / AIR BAGS"
+        "subject": "2026 HONDA CRV / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_b1a944c04e3b",
+      "id": "sp_5f3781a5896f",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_f68cd0253c13",
-      "start": "2026-12-25T01:50:37.924Z",
-      "end": "2026-12-25T01:50:37.924Z",
-      "duration_ms": 0.042,
+      "parent_id": "sp_2d3604880fec",
+      "start": "2026-12-25T01:55:40.331Z",
+      "end": "2026-12-25T01:55:40.331Z",
+      "duration_ms": 0.334,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -994,17 +1063,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2014 BOREAL BO5L / AIR BAGS"
+        "subject": "2023 VOLKSWAGEN ATLAS / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_3adc00b5b0f1",
+      "id": "sp_6d6cd44ea2cd",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_f68cd0253c13",
-      "start": "2026-12-25T01:50:37.924Z",
-      "end": "2026-12-25T01:50:37.924Z",
-      "duration_ms": 0.062,
+      "parent_id": "sp_2d3604880fec",
+      "start": "2026-12-25T01:55:40.331Z",
+      "end": "2026-12-25T01:55:40.331Z",
+      "duration_ms": 0.103,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1013,17 +1082,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2014 BOREAL BO5L / AIR BAGS"
+        "subject": "2023 VOLKSWAGEN ATLAS / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_f68cd0253c13",
+      "id": "sp_2d3604880fec",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.924Z",
-      "end": "2026-12-25T01:50:37.924Z",
-      "duration_ms": 0.328,
+      "start": "2026-12-25T01:55:40.329Z",
+      "end": "2026-12-25T01:55:40.331Z",
+      "duration_ms": 2.618,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1032,17 +1101,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2014 BOREAL BO5L / AIR BAGS"
+        "subject": "2023 VOLKSWAGEN ATLAS / BACK OVER PREVENTION"
       }
     },
     {
-      "id": "sp_3cbf30994e89",
+      "id": "sp_9ca4637aeb74",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_35b2a95a5758",
-      "start": "2026-12-25T01:50:37.925Z",
-      "end": "2026-12-25T01:50:37.925Z",
-      "duration_ms": 0.039,
+      "parent_id": "sp_18eb37e16522",
+      "start": "2026-12-25T01:55:40.335Z",
+      "end": "2026-12-25T01:55:40.335Z",
+      "duration_ms": 0.358,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1051,17 +1120,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2009 EMBER EM1T / SEAT BELTS"
+        "subject": "2026 MAZDA CX50 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_83dd8fecb142",
+      "id": "sp_86e7aad523cb",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_35b2a95a5758",
-      "start": "2026-12-25T01:50:37.925Z",
-      "end": "2026-12-25T01:50:37.925Z",
-      "duration_ms": 0.092,
+      "parent_id": "sp_18eb37e16522",
+      "start": "2026-12-25T01:55:40.335Z",
+      "end": "2026-12-25T01:55:40.335Z",
+      "duration_ms": 0.103,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1070,17 +1139,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2009 EMBER EM1T / SEAT BELTS"
+        "subject": "2026 MAZDA CX50 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_35b2a95a5758",
+      "id": "sp_18eb37e16522",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.924Z",
-      "end": "2026-12-25T01:50:37.925Z",
-      "duration_ms": 0.554,
+      "start": "2026-12-25T01:55:40.331Z",
+      "end": "2026-12-25T01:55:40.335Z",
+      "duration_ms": 3.978,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1089,17 +1158,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2009 EMBER EM1T / SEAT BELTS"
+        "subject": "2026 MAZDA CX50 / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_f4128d5689a9",
+      "id": "sp_c2051c47c461",
       "name": "check_evidence",
       "stage": "security",
-      "parent_id": "sp_c316e7503196",
-      "start": "2026-12-25T01:50:37.925Z",
-      "end": "2026-12-25T01:50:37.925Z",
-      "duration_ms": 0.039,
+      "parent_id": "sp_23269a306222",
+      "start": "2026-12-25T01:55:40.341Z",
+      "end": "2026-12-25T01:55:40.341Z",
+      "duration_ms": 0.323,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1108,17 +1177,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2016 AURELIA AU4S / AIR BAGS"
+        "subject": "2026 HONDA ODYSSEY / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_dbb7bfaf8c53",
+      "id": "sp_e437a49a82fd",
       "name": "check_brief",
       "stage": "security",
-      "parent_id": "sp_c316e7503196",
-      "start": "2026-12-25T01:50:37.925Z",
-      "end": "2026-12-25T01:50:37.925Z",
-      "duration_ms": 0.063,
+      "parent_id": "sp_23269a306222",
+      "start": "2026-12-25T01:55:40.341Z",
+      "end": "2026-12-25T01:55:40.341Z",
+      "duration_ms": 0.101,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1127,17 +1196,17 @@
       "model": null,
       "attrs": {
         "agent": "sentinel",
-        "subject": "2016 AURELIA AU4S / AIR BAGS"
+        "subject": "2026 HONDA ODYSSEY / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_c316e7503196",
+      "id": "sp_23269a306222",
       "name": "evidence_brief",
       "stage": "build",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.925Z",
-      "end": "2026-12-25T01:50:37.925Z",
-      "duration_ms": 0.392,
+      "start": "2026-12-25T01:55:40.335Z",
+      "end": "2026-12-25T01:55:40.341Z",
+      "duration_ms": 6.139,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1146,17 +1215,17 @@
       "model": null,
       "attrs": {
         "agent": "writer",
-        "subject": "2016 AURELIA AU4S / AIR BAGS"
+        "subject": "2026 HONDA ODYSSEY / ELECTRICAL SYSTEM"
       }
     },
     {
-      "id": "sp_bf55e86d460f",
+      "id": "sp_91fa8733583f",
       "name": "export_site_data",
       "stage": "review",
       "parent_id": null,
-      "start": "2026-12-25T01:50:37.930Z",
-      "end": "2026-12-25T01:50:37.933Z",
-      "duration_ms": 3.179,
+      "start": "2026-12-25T01:55:40.352Z",
+      "end": "2026-12-25T01:55:40.356Z",
+      "duration_ms": 4.01,
       "status": "ok",
       "error": null,
       "input_tokens": 0,
@@ -1165,7 +1234,7 @@
       "model": null,
       "attrs": {
         "agent": "publisher",
-        "out": "/tmp/rr-demo"
+        "out": "site/data"
       }
     }
   ]

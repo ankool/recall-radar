@@ -1,891 +1,897 @@
 {
-  "schema_version": 1,
-  "generated": "2026-12-25T01:50:37.934Z",
-  "product": "recall-radar",
-  "run_id": "run_dff1b3402e13",
-  "badge": "SIMULATED",
-  "orchestrator": {
-    "id": "orchestrator",
-    "name": "Run Orchestrator",
-    "role": "Plans the run, starts each agent when its inputs are ready, and stops the run on a failed gate",
-    "status": "done",
-    "duration_ms": 5489.0
+ "schema_version": 1,
+ "generated": "2026-12-25T01:55:40.356Z",
+ "product": "recall-radar",
+ "run_id": "run_ccbe25790066",
+ "badge": "MEASURED",
+ "orchestrator": {
+  "id": "orchestrator",
+  "name": "Run Orchestrator",
+  "role": "Plans the run, starts each agent when its inputs are ready, and records every gate",
+  "status": "done",
+  "duration_ms": 179980.0
+ },
+ "agents": [
+  {
+   "id": "steward",
+   "name": "Data Steward",
+   "role": "Streams NHTSA complaint and recall files, maps component names, checks the layout",
+   "kind": "runtime",
+   "engine": "deterministic",
+   "glyph": "DS",
+   "model": null,
+   "depends_on": [],
+   "status": "done",
+   "started_ms": 0.0,
+   "duration_ms": 49312.0,
+   "calls": 3,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 3,
+   "feeds": [
+    "miner"
+   ]
   },
-  "agents": [
-    {
-      "id": "steward",
-      "name": "Data Steward",
-      "role": "Streams NHTSA complaint and recall files, maps component names, checks the layout",
-      "kind": "runtime",
-      "engine": "deterministic",
-      "glyph": "DS",
-      "model": null,
-      "depends_on": [],
-      "status": "done",
-      "started_ms": 0.0,
-      "duration_ms": 456.0,
-      "calls": 3,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 3,
-      "feeds": [
-        "miner"
-      ]
-    },
-    {
-      "id": "miner",
-      "name": "Signal Miner",
-      "role": "Builds monthly candidates and 18 features from data received by each month",
-      "kind": "runtime",
-      "engine": "deterministic",
-      "glyph": "SM",
-      "model": null,
-      "depends_on": [
-        "steward"
-      ],
-      "status": "done",
-      "started_ms": 456.0,
-      "duration_ms": 178.0,
-      "calls": 1,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 1,
-      "feeds": [
-        "trainer"
-      ]
-    },
-    {
-      "id": "trainer",
-      "name": "Model Trainer",
-      "role": "Trains one gradient-boosted model per test year on outcomes already known",
-      "kind": "runtime",
-      "engine": "ml",
-      "glyph": "ML",
-      "model": null,
-      "depends_on": [
-        "miner"
-      ],
-      "status": "done",
-      "started_ms": 635.0,
-      "duration_ms": 2457.0,
-      "calls": 9,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 9,
-      "feeds": [
-        "judge",
-        "scout"
-      ]
-    },
-    {
-      "id": "judge",
-      "name": "Backtest Judge",
-      "role": "Scores model, PRR and count alerts against later recalls; runs the evals",
-      "kind": "runtime",
-      "engine": "deterministic",
-      "glyph": "BJ",
-      "model": null,
-      "depends_on": [
-        "trainer"
-      ],
-      "status": "done",
-      "started_ms": 3092.0,
-      "duration_ms": 373.0,
-      "calls": 2,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 2,
-      "feeds": [
-        "publisher"
-      ]
-    },
-    {
-      "id": "scout",
-      "name": "Watchlist Scout",
-      "role": "Retrains on all known outcomes and ranks this quarter's signals",
-      "kind": "runtime",
-      "engine": "ml",
-      "glyph": "WS",
-      "model": null,
-      "depends_on": [
-        "trainer"
-      ],
-      "status": "done",
-      "started_ms": 3465.0,
-      "duration_ms": 1667.0,
-      "calls": 2,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 2,
-      "feeds": [
-        "evidence"
-      ]
-    },
-    {
-      "id": "evidence",
-      "name": "Evidence Collector",
-      "role": "Pulls and redacts complaint narratives, finds distinctive terms",
-      "kind": "runtime",
-      "engine": "deterministic",
-      "glyph": "EC",
-      "model": null,
-      "depends_on": [
-        "scout"
-      ],
-      "status": "done",
-      "started_ms": 5132.0,
-      "duration_ms": 343.0,
-      "calls": 1,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 1,
-      "feeds": [
-        "writer"
-      ]
-    },
-    {
-      "id": "writer",
-      "name": "Brief Writer",
-      "role": "Writes a cited evidence brief. Claude when API credentials are set; this run used the deterministic writer",
-      "kind": "runtime",
-      "engine": "deterministic",
-      "glyph": "BW",
-      "model": null,
-      "depends_on": [
-        "evidence"
-      ],
-      "status": "done",
-      "started_ms": 5475.0,
-      "duration_ms": 6.0,
-      "calls": 12,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 12,
-      "feeds": [
-        "sentinel"
-      ]
-    },
-    {
-      "id": "sentinel",
-      "name": "Guardrail Sentinel",
-      "role": "Checks every brief for PII, invented citations, loaded language and defect determinations; blocks on failure",
-      "kind": "runtime",
-      "engine": "deterministic",
-      "glyph": "GS",
-      "model": null,
-      "depends_on": [
-        "writer"
-      ],
-      "status": "done",
-      "started_ms": 5475.0,
-      "duration_ms": 6.0,
-      "calls": 24,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 24,
-      "feeds": [
-        "publisher"
-      ]
-    },
-    {
-      "id": "publisher",
-      "name": "Publisher",
-      "role": "Writes the site data and the SDLC, eval, telemetry and guardrail records",
-      "kind": "runtime",
-      "engine": "deterministic",
-      "glyph": "PB",
-      "model": null,
-      "depends_on": [
-        "judge",
-        "sentinel"
-      ],
-      "status": "done",
-      "started_ms": 5486.0,
-      "duration_ms": 3.0,
-      "calls": 1,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "",
-      "artifacts": [],
-      "tool_calls": 1,
-      "feeds": []
-    },
-    {
-      "id": "req",
-      "name": "Requirements Agent",
-      "role": "AI-SDLC requirements stage",
-      "kind": "sdlc",
-      "engine": "llm",
-      "glyph": "REQ",
-      "model": "Claude (Claude Code)",
-      "depends_on": [],
-      "status": "done",
-      "started_ms": 0.0,
-      "duration_ms": 0.0,
-      "calls": 0,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "Problem, users, success measures and non-goals",
-      "artifacts": [
-        {
-          "title": "01-requirements.md",
-          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/01-requirements.md"
-        }
-      ],
-      "tool_calls": 0,
-      "feeds": [
-        "des"
-      ]
-    },
-    {
-      "id": "des",
-      "name": "Design Agent",
-      "role": "AI-SDLC design stage",
-      "kind": "sdlc",
-      "engine": "llm",
-      "glyph": "DES",
-      "model": "Claude (Claude Code)",
-      "depends_on": [
-        "req"
-      ],
-      "status": "done",
-      "started_ms": 0.0,
-      "duration_ms": 0.0,
-      "calls": 0,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "Architecture, the ranking decision record and the walk-forward scheme",
-      "artifacts": [
-        {
-          "title": "02-design.md",
-          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/02-design.md"
-        }
-      ],
-      "tool_calls": 0,
-      "feeds": [
-        "bld"
-      ]
-    },
-    {
-      "id": "bld",
-      "name": "Build Agent",
-      "role": "AI-SDLC build stage",
-      "kind": "sdlc",
-      "engine": "llm",
-      "glyph": "BLD",
-      "model": "Claude (Claude Code)",
-      "depends_on": [
-        "des"
-      ],
-      "status": "done",
-      "started_ms": 0.0,
-      "duration_ms": 0.0,
-      "calls": 0,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "Pipeline, ranker, briefs, guardrails and site",
-      "artifacts": [
-        {
-          "title": "03-build.md",
-          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/03-build.md"
-        }
-      ],
-      "tool_calls": 0,
-      "feeds": [
-        "tst"
-      ]
-    },
-    {
-      "id": "tst",
-      "name": "Test Agent",
-      "role": "AI-SDLC testing stage",
-      "kind": "sdlc",
-      "engine": "llm",
-      "glyph": "TST",
-      "model": "Claude (Claude Code)",
-      "depends_on": [
-        "bld"
-      ],
-      "status": "done",
-      "started_ms": 0.0,
-      "duration_ms": 0.0,
-      "calls": 0,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "Unit tests, eval suite and the honest negatives",
-      "artifacts": [
-        {
-          "title": "04-testing.md",
-          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/04-testing.md"
-        }
-      ],
-      "tool_calls": 0,
-      "feeds": [
-        "rev"
-      ]
-    },
-    {
-      "id": "rev",
-      "name": "Review Agent",
-      "role": "AI-SDLC review stage",
-      "kind": "sdlc",
-      "engine": "llm",
-      "glyph": "REV",
-      "model": "Claude (Claude Code)",
-      "depends_on": [
-        "tst"
-      ],
-      "status": "done",
-      "started_ms": 0.0,
-      "duration_ms": 0.0,
-      "calls": 0,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "Method, fairness, language and claims review",
-      "artifacts": [
-        {
-          "title": "05-review.md",
-          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/05-review.md"
-        }
-      ],
-      "tool_calls": 0,
-      "feeds": [
-        "sec"
-      ]
-    },
-    {
-      "id": "sec",
-      "name": "Security Agent",
-      "role": "AI-SDLC security stage",
-      "kind": "sdlc",
-      "engine": "llm",
-      "glyph": "SEC",
-      "model": "Claude (Claude Code)",
-      "depends_on": [
-        "rev"
-      ],
-      "status": "done",
-      "started_ms": 0.0,
-      "duration_ms": 0.0,
-      "calls": 0,
-      "tokens": 0,
-      "cost_usd": 0.0,
-      "output": "Threat model, redaction and the guardrail set",
-      "artifacts": [
-        {
-          "title": "06-security.md",
-          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/06-security.md"
-        }
-      ],
-      "tool_calls": 0,
-      "feeds": []
-    }
-  ],
-  "handoffs": [
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2021 CASCADE CA2X / SEAT BELTS",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2016 HALCYON HA4L / VEHICLE SPEED CONTROL",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2022 CASCADE CA4X / VISIBILITY",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2018 AURELIA AU4S / SUSPENSION",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2021 CASCADE CA4X / FUEL/PROPULSION SYSTEM",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2021 GALE GA2S / STRUCTURE",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2022 FJORD FJ6T / STEERING",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2012 FJORD FJ1X / VISIBILITY",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2022 DRAKON DR4T / AIR BAGS",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2014 BOREAL BO5L / AIR BAGS",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2009 EMBER EM1T / SEAT BELTS",
-      "at": ""
-    },
-    {
-      "from": "writer",
-      "to": "sentinel",
-      "item": "2016 AURELIA AU4S / AIR BAGS",
-      "at": ""
-    },
-    {
-      "from": "steward",
-      "to": "miner",
-      "item": "48,241 complaints, 142 recall rows",
-      "at": ""
-    },
-    {
-      "from": "miner",
-      "to": "trainer",
-      "item": "6,769 candidate months",
-      "at": ""
-    },
-    {
-      "from": "trainer",
-      "to": "judge",
-      "item": "9 yearly models",
-      "at": ""
-    },
-    {
-      "from": "trainer",
-      "to": "scout",
-      "item": "training rows and labels",
-      "at": ""
-    },
-    {
-      "from": "scout",
-      "to": "evidence",
-      "item": "12 watchlist alerts",
-      "at": ""
-    },
-    {
-      "from": "evidence",
-      "to": "writer",
-      "item": "307 redacted narratives",
-      "at": ""
-    },
-    {
-      "from": "sentinel",
-      "to": "publisher",
-      "item": "12 briefs passed",
-      "at": ""
-    },
-    {
-      "from": "judge",
-      "to": "publisher",
-      "item": "6 eval cases",
-      "at": ""
-    }
-  ],
-  "time_by_phase": {
-    "build": 974.19,
-    "testing": 385.084,
-    "design": 4119.702,
-    "security": 1.404,
-    "review": 3.179
+  {
+   "id": "miner",
+   "name": "Signal Miner",
+   "role": "Builds monthly candidates and 18 features from data received by each month",
+   "kind": "runtime",
+   "engine": "deterministic",
+   "glyph": "SM",
+   "model": null,
+   "depends_on": [
+    "steward"
+   ],
+   "status": "done",
+   "started_ms": 49313.0,
+   "duration_ms": 12015.0,
+   "calls": 1,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 1,
+   "feeds": [
+    "trainer"
+   ]
   },
-  "steps": [
+  {
+   "id": "trainer",
+   "name": "Model Trainer",
+   "role": "Trains one gradient-boosted model per test year on outcomes already known",
+   "kind": "runtime",
+   "engine": "ml",
+   "glyph": "ML",
+   "model": null,
+   "depends_on": [
+    "miner"
+   ],
+   "status": "done",
+   "started_ms": 61353.0,
+   "duration_ms": 47682.0,
+   "calls": 12,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 12,
+   "feeds": [
+    "judge",
+    "scout"
+   ]
+  },
+  {
+   "id": "judge",
+   "name": "Backtest Judge",
+   "role": "Scores model, PRR and count alerts against later recalls; runs the evals",
+   "kind": "runtime",
+   "engine": "deterministic",
+   "glyph": "BJ",
+   "model": null,
+   "depends_on": [
+    "trainer"
+   ],
+   "status": "done",
+   "started_ms": 109035.0,
+   "duration_ms": 39864.0,
+   "calls": 2,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 2,
+   "feeds": [
+    "publisher"
+   ]
+  },
+  {
+   "id": "scout",
+   "name": "Watchlist Scout",
+   "role": "Retrains on all known outcomes and ranks this quarter's signals",
+   "kind": "runtime",
+   "engine": "ml",
+   "glyph": "WS",
+   "model": null,
+   "depends_on": [
+    "trainer"
+   ],
+   "status": "done",
+   "started_ms": 148899.0,
+   "duration_ms": 6214.0,
+   "calls": 2,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 2,
+   "feeds": [
+    "evidence"
+   ]
+  },
+  {
+   "id": "evidence",
+   "name": "Evidence Collector",
+   "role": "Pulls and redacts complaint narratives, finds distinctive terms",
+   "kind": "runtime",
+   "engine": "deterministic",
+   "glyph": "EC",
+   "model": null,
+   "depends_on": [
+    "scout"
+   ],
+   "status": "done",
+   "started_ms": 155113.0,
+   "duration_ms": 24804.0,
+   "calls": 1,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 1,
+   "feeds": [
+    "writer"
+   ]
+  },
+  {
+   "id": "writer",
+   "name": "Brief Writer",
+   "role": "Writes a cited evidence brief. Claude when API credentials are set; this run used the deterministic writer",
+   "kind": "runtime",
+   "engine": "deterministic",
+   "glyph": "BW",
+   "model": null,
+   "depends_on": [
+    "evidence"
+   ],
+   "status": "done",
+   "started_ms": 179917.0,
+   "duration_ms": 48.0,
+   "calls": 12,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 12,
+   "feeds": [
+    "sentinel"
+   ]
+  },
+  {
+   "id": "sentinel",
+   "name": "Guardrail Sentinel",
+   "role": "Checks every brief for PII, invented citations, loaded language and defect determinations; blocks on failure",
+   "kind": "runtime",
+   "engine": "deterministic",
+   "glyph": "GS",
+   "model": null,
+   "depends_on": [
+    "writer"
+   ],
+   "status": "done",
+   "started_ms": 179918.0,
+   "duration_ms": 47.0,
+   "calls": 24,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 24,
+   "feeds": [
+    "publisher"
+   ]
+  },
+  {
+   "id": "publisher",
+   "name": "Publisher",
+   "role": "Writes the site data and the SDLC, eval, telemetry and guardrail records",
+   "kind": "runtime",
+   "engine": "deterministic",
+   "glyph": "PB",
+   "model": null,
+   "depends_on": [
+    "judge",
+    "sentinel"
+   ],
+   "status": "done",
+   "started_ms": 179976.0,
+   "duration_ms": 4.0,
+   "calls": 1,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "",
+   "artifacts": [],
+   "tool_calls": 1,
+   "feeds": []
+  },
+  {
+   "id": "req",
+   "name": "Requirements Agent",
+   "role": "AI-SDLC requirements stage",
+   "kind": "sdlc",
+   "engine": "llm",
+   "glyph": "REQ",
+   "model": "Claude (Claude Code)",
+   "depends_on": [],
+   "status": "done",
+   "started_ms": 0.0,
+   "duration_ms": 0.0,
+   "calls": 0,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "Problem, users, success measures and non-goals",
+   "artifacts": [
     {
-      "at_ms": 3465.0,
-      "agent": "scout",
-      "agent_name": "Watchlist Scout",
-      "step": "train_model_current",
-      "stage": "design",
-      "status": "ok",
-      "span_id": "sp_a4454662590b"
-    },
-    {
-      "at_ms": 5128.0,
-      "agent": "scout",
-      "agent_name": "Watchlist Scout",
-      "step": "watchlist",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_a16c4f1c73c7"
-    },
-    {
-      "at_ms": 5132.0,
-      "agent": "evidence",
-      "agent_name": "Evidence Collector",
-      "step": "collect_evidence",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_f06ac2e4d0c5"
-    },
-    {
-      "at_ms": 5475.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_ed481f461202"
-    },
-    {
-      "at_ms": 5475.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_8722b9791c37"
-    },
-    {
-      "at_ms": 5475.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_887b918093a3"
-    },
-    {
-      "at_ms": 5475.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_7e194c08ebe0"
-    },
-    {
-      "at_ms": 5476.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_afc40edbb8d2"
-    },
-    {
-      "at_ms": 5476.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_c7a8f6641764"
-    },
-    {
-      "at_ms": 5476.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_e1c656a105b6"
-    },
-    {
-      "at_ms": 5476.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_daf0b3fbeecb"
-    },
-    {
-      "at_ms": 5476.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_cb89c05d1e20"
-    },
-    {
-      "at_ms": 5477.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_bcd0c4726641"
-    },
-    {
-      "at_ms": 5477.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_370351aeb27e"
-    },
-    {
-      "at_ms": 5477.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_87b6de2a84bb"
-    },
-    {
-      "at_ms": 5477.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_15654221527b"
-    },
-    {
-      "at_ms": 5477.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_921609dda6f5"
-    },
-    {
-      "at_ms": 5477.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_d412eef2a80b"
-    },
-    {
-      "at_ms": 5478.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_dc2d9bc4e409"
-    },
-    {
-      "at_ms": 5478.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_fbd374836d89"
-    },
-    {
-      "at_ms": 5478.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_3de7e54c4978"
-    },
-    {
-      "at_ms": 5478.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_cbb4ad5cbc8c"
-    },
-    {
-      "at_ms": 5479.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_69a03f651e05"
-    },
-    {
-      "at_ms": 5479.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_5f40b30d314e"
-    },
-    {
-      "at_ms": 5479.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_665340e3f39e"
-    },
-    {
-      "at_ms": 5479.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_a28efe323d98"
-    },
-    {
-      "at_ms": 5479.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_a02b399a883d"
-    },
-    {
-      "at_ms": 5479.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_0af5488210dd"
-    },
-    {
-      "at_ms": 5480.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_b59d24c4b84b"
-    },
-    {
-      "at_ms": 5480.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_e9521aeb0e68"
-    },
-    {
-      "at_ms": 5480.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_b1a944c04e3b"
-    },
-    {
-      "at_ms": 5480.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_3adc00b5b0f1"
-    },
-    {
-      "at_ms": 5480.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_f68cd0253c13"
-    },
-    {
-      "at_ms": 5480.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_35b2a95a5758"
-    },
-    {
-      "at_ms": 5481.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_3cbf30994e89"
-    },
-    {
-      "at_ms": 5481.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_83dd8fecb142"
-    },
-    {
-      "at_ms": 5481.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_evidence",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_f4128d5689a9"
-    },
-    {
-      "at_ms": 5481.0,
-      "agent": "sentinel",
-      "agent_name": "Guardrail Sentinel",
-      "step": "check_brief",
-      "stage": "security",
-      "status": "ok",
-      "span_id": "sp_dbb7bfaf8c53"
-    },
-    {
-      "at_ms": 5481.0,
-      "agent": "writer",
-      "agent_name": "Brief Writer",
-      "step": "evidence_brief",
-      "stage": "build",
-      "status": "ok",
-      "span_id": "sp_c316e7503196"
-    },
-    {
-      "at_ms": 5486.0,
-      "agent": "publisher",
-      "agent_name": "Publisher",
-      "step": "export_site_data",
-      "stage": "review",
-      "status": "ok",
-      "span_id": "sp_bf55e86d460f"
+     "title": "01-requirements.md",
+     "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/01-requirements.md"
     }
-  ]
+   ],
+   "tool_calls": 0,
+   "feeds": [
+    "des"
+   ]
+  },
+  {
+   "id": "des",
+   "name": "Design Agent",
+   "role": "AI-SDLC design stage",
+   "kind": "sdlc",
+   "engine": "llm",
+   "glyph": "DES",
+   "model": "Claude (Claude Code)",
+   "depends_on": [
+    "req"
+   ],
+   "status": "done",
+   "started_ms": 0.0,
+   "duration_ms": 0.0,
+   "calls": 0,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "Architecture, the ranking decision record and the walk-forward scheme",
+   "artifacts": [
+    {
+     "title": "02-design.md",
+     "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/02-design.md"
+    }
+   ],
+   "tool_calls": 0,
+   "feeds": [
+    "bld"
+   ]
+  },
+  {
+   "id": "bld",
+   "name": "Build Agent",
+   "role": "AI-SDLC build stage",
+   "kind": "sdlc",
+   "engine": "llm",
+   "glyph": "BLD",
+   "model": "Claude (Claude Code)",
+   "depends_on": [
+    "des"
+   ],
+   "status": "done",
+   "started_ms": 0.0,
+   "duration_ms": 0.0,
+   "calls": 0,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "Pipeline, ranker, briefs, guardrails and site",
+   "artifacts": [
+    {
+     "title": "03-build.md",
+     "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/03-build.md"
+    }
+   ],
+   "tool_calls": 0,
+   "feeds": [
+    "tst"
+   ]
+  },
+  {
+   "id": "tst",
+   "name": "Test Agent",
+   "role": "AI-SDLC testing stage",
+   "kind": "sdlc",
+   "engine": "llm",
+   "glyph": "TST",
+   "model": "Claude (Claude Code)",
+   "depends_on": [
+    "bld"
+   ],
+   "status": "done",
+   "started_ms": 0.0,
+   "duration_ms": 0.0,
+   "calls": 0,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "Unit tests, eval suite and the honest negatives",
+   "artifacts": [
+    {
+     "title": "04-testing.md",
+     "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/04-testing.md"
+    }
+   ],
+   "tool_calls": 0,
+   "feeds": [
+    "rev"
+   ]
+  },
+  {
+   "id": "rev",
+   "name": "Review Agent",
+   "role": "AI-SDLC review stage",
+   "kind": "sdlc",
+   "engine": "llm",
+   "glyph": "REV",
+   "model": "Claude (Claude Code)",
+   "depends_on": [
+    "tst"
+   ],
+   "status": "done",
+   "started_ms": 0.0,
+   "duration_ms": 0.0,
+   "calls": 0,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "Method, fairness, language and claims review",
+   "artifacts": [
+    {
+     "title": "05-review.md",
+     "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/05-review.md"
+    }
+   ],
+   "tool_calls": 0,
+   "feeds": [
+    "sec"
+   ]
+  },
+  {
+   "id": "sec",
+   "name": "Security Agent",
+   "role": "AI-SDLC security stage",
+   "kind": "sdlc",
+   "engine": "llm",
+   "glyph": "SEC",
+   "model": "Claude (Claude Code)",
+   "depends_on": [
+    "rev"
+   ],
+   "status": "done",
+   "started_ms": 0.0,
+   "duration_ms": 0.0,
+   "calls": 0,
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "output": "Threat model, redaction and the guardrail set",
+   "artifacts": [
+    {
+     "title": "06-security.md",
+     "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/06-security.md"
+    }
+   ],
+   "tool_calls": 0,
+   "feeds": []
+  }
+ ],
+ "handoffs": [
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2013 HONDA CIVIC / AIR BAGS",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2024 JEEP WRANGLER / FUEL/PROPULSION SYSTEM",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2016 FORD FUSIONHYBRID / BACK OVER PREVENTION",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2016 FORD FUSIONENERGI / BACK OVER PREVENTION",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2019 TESLA MODEL3 / AIR BAGS",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2026 CHEVROLET SILVERADO1500 / ELECTRICAL SYSTEM",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2026 BMW X5 / ELECTRICAL SYSTEM",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2026 FORD EXPLORER / ELECTRICAL SYSTEM",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2026 HONDA CRV / ELECTRICAL SYSTEM",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2023 VOLKSWAGEN ATLAS / BACK OVER PREVENTION",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2026 MAZDA CX50 / ELECTRICAL SYSTEM",
+   "at": ""
+  },
+  {
+   "from": "writer",
+   "to": "sentinel",
+   "item": "2026 HONDA ODYSSEY / ELECTRICAL SYSTEM",
+   "at": ""
+  },
+  {
+   "from": "steward",
+   "to": "miner",
+   "item": "1,981,724 complaints, 248,259 recall rows",
+   "at": ""
+  },
+  {
+   "from": "miner",
+   "to": "trainer",
+   "item": "539,629 candidate months",
+   "at": ""
+  },
+  {
+   "from": "trainer",
+   "to": "judge",
+   "item": "12 yearly models",
+   "at": ""
+  },
+  {
+   "from": "trainer",
+   "to": "scout",
+   "item": "training rows and labels",
+   "at": ""
+  },
+  {
+   "from": "scout",
+   "to": "evidence",
+   "item": "12 watchlist alerts",
+   "at": ""
+  },
+  {
+   "from": "evidence",
+   "to": "writer",
+   "item": "236 redacted narratives",
+   "at": ""
+  },
+  {
+   "from": "sentinel",
+   "to": "publisher",
+   "item": "12 briefs passed",
+   "at": ""
+  },
+  {
+   "from": "judge",
+   "to": "publisher",
+   "item": "6 eval cases",
+   "at": ""
+  }
+ ],
+ "time_by_phase": {
+  "build": 86207.094,
+  "testing": 39894.285,
+  "design": 53836.056,
+  "security": 5.133,
+  "review": 4.01
+ },
+ "steps": [
+  {
+   "at_ms": 148899.0,
+   "agent": "scout",
+   "agent_name": "Watchlist Scout",
+   "step": "train_model_current",
+   "stage": "design",
+   "status": "ok",
+   "span_id": "sp_8f279dc04601"
+  },
+  {
+   "at_ms": 155055.0,
+   "agent": "scout",
+   "agent_name": "Watchlist Scout",
+   "step": "watchlist",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_bde7eeba90b5"
+  },
+  {
+   "at_ms": 155113.0,
+   "agent": "evidence",
+   "agent_name": "Evidence Collector",
+   "step": "collect_evidence",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_45188ec83e23"
+  },
+  {
+   "at_ms": 179917.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_ec21217b9981"
+  },
+  {
+   "at_ms": 179918.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_e476d7ebb56e"
+  },
+  {
+   "at_ms": 179918.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_20c29f918d69"
+  },
+  {
+   "at_ms": 179919.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_88a6ea34cd2e"
+  },
+  {
+   "at_ms": 179929.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_958c8f66478f"
+  },
+  {
+   "at_ms": 179930.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_624227948b57"
+  },
+  {
+   "at_ms": 179930.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_24cb4680ed53"
+  },
+  {
+   "at_ms": 179931.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_dc01201ca62e"
+  },
+  {
+   "at_ms": 179931.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_3fa877ee557c"
+  },
+  {
+   "at_ms": 179932.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_1443c59e2f91"
+  },
+  {
+   "at_ms": 179932.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_146fe82e0865"
+  },
+  {
+   "at_ms": 179933.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_83b769d88d0d"
+  },
+  {
+   "at_ms": 179933.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_763d72681809"
+  },
+  {
+   "at_ms": 179936.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_7c352dbe214e"
+  },
+  {
+   "at_ms": 179936.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_2cd08e501593"
+  },
+  {
+   "at_ms": 179936.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_d82fc43bd5ee"
+  },
+  {
+   "at_ms": 179941.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_0b88a1fe87f1"
+  },
+  {
+   "at_ms": 179941.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_c56fc62880f2"
+  },
+  {
+   "at_ms": 179941.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_fb13e64d8f38"
+  },
+  {
+   "at_ms": 179943.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_0d17c7e45243"
+  },
+  {
+   "at_ms": 179944.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_7b722d295415"
+  },
+  {
+   "at_ms": 179944.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_83e746e525b6"
+  },
+  {
+   "at_ms": 179947.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_39c1d0662dec"
+  },
+  {
+   "at_ms": 179947.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_8eaba872b780"
+  },
+  {
+   "at_ms": 179948.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_2307f2f333c7"
+  },
+  {
+   "at_ms": 179952.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_7be196de54ba"
+  },
+  {
+   "at_ms": 179952.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_32bfe87b5615"
+  },
+  {
+   "at_ms": 179953.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_2d3604880fec"
+  },
+  {
+   "at_ms": 179955.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_5f3781a5896f"
+  },
+  {
+   "at_ms": 179955.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_6d6cd44ea2cd"
+  },
+  {
+   "at_ms": 179955.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_18eb37e16522"
+  },
+  {
+   "at_ms": 179959.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_9ca4637aeb74"
+  },
+  {
+   "at_ms": 179959.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_86e7aad523cb"
+  },
+  {
+   "at_ms": 179959.0,
+   "agent": "writer",
+   "agent_name": "Brief Writer",
+   "step": "evidence_brief",
+   "stage": "build",
+   "status": "ok",
+   "span_id": "sp_23269a306222"
+  },
+  {
+   "at_ms": 179965.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_evidence",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_c2051c47c461"
+  },
+  {
+   "at_ms": 179965.0,
+   "agent": "sentinel",
+   "agent_name": "Guardrail Sentinel",
+   "step": "check_brief",
+   "stage": "security",
+   "status": "ok",
+   "span_id": "sp_e437a49a82fd"
+  },
+  {
+   "at_ms": 179976.0,
+   "agent": "publisher",
+   "agent_name": "Publisher",
+   "step": "export_site_data",
+   "stage": "review",
+   "status": "ok",
+   "span_id": "sp_91fa8733583f"
+  }
+ ],
+ "sdlc_orchestrator": {
+  "id": "sdlc_orchestrator",
+  "name": "Claude Code (Opus 5.5)",
+  "role": "One Claude Code session ran all six AI-SDLC stages, with a person reviewing each gate",
+  "status": "done"
+ }
 }

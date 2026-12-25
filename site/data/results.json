@@ -1,7 +1,7 @@
 {
   "product": "recall-radar",
   "version": "0.1.0",
-  "generated": "2026-12-25T00:10:15.750Z",
+  "generated": "2026-12-25T01:55:40.352Z",
   "badge": "MEASURED",
   "source": "NHTSA ODI flat files",
   "data": {
@@ -1362,7 +1362,7 @@
           }
         ]
       },
-      "trace_span": "sp_eb6fcde65d79"
+      "trace_span": "sp_ec21217b9981"
     },
     {
       "alert": {
@@ -1522,7 +1522,7 @@
           }
         ]
       },
-      "trace_span": "sp_51954a5c0eb5"
+      "trace_span": "sp_88a6ea34cd2e"
     },
     {
       "alert": {
@@ -1690,7 +1690,7 @@
           }
         ]
       },
-      "trace_span": "sp_51f54c41ca06"
+      "trace_span": "sp_24cb4680ed53"
     },
     {
       "alert": {
@@ -1841,7 +1841,7 @@
           }
         ]
       },
-      "trace_span": "sp_9e4197e51c08"
+      "trace_span": "sp_146fe82e0865"
     },
     {
       "alert": {
@@ -2008,7 +2008,7 @@
           }
         ]
       },
-      "trace_span": "sp_c7d167554a2c"
+      "trace_span": "sp_763d72681809"
     },
     {
       "alert": {
@@ -2175,7 +2175,7 @@
           }
         ]
       },
-      "trace_span": "sp_a58e27934fdb"
+      "trace_span": "sp_d82fc43bd5ee"
     },
     {
       "alert": {
@@ -2342,7 +2342,7 @@
           }
         ]
       },
-      "trace_span": "sp_9912a492a40f"
+      "trace_span": "sp_fb13e64d8f38"
     },
     {
       "alert": {
@@ -2515,7 +2515,7 @@
           }
         ]
       },
-      "trace_span": "sp_1a8ebdf85b02"
+      "trace_span": "sp_83e746e525b6"
     },
     {
       "alert": {
@@ -2685,7 +2685,7 @@
           }
         ]
       },
-      "trace_span": "sp_1225a1edc86f"
+      "trace_span": "sp_2307f2f333c7"
     },
     {
       "alert": {
@@ -2853,7 +2853,7 @@
           }
         ]
       },
-      "trace_span": "sp_a50d8ec94a90"
+      "trace_span": "sp_2d3604880fec"
     },
     {
       "alert": {
@@ -3013,7 +3013,7 @@
           }
         ]
       },
-      "trace_span": "sp_a380e94e37df"
+      "trace_span": "sp_18eb37e16522"
     },
     {
       "alert": {
@@ -3179,7 +3179,7 @@
           }
         ]
       },
-      "trace_span": "sp_a076e9bc8cda"
+      "trace_span": "sp_23269a306222"
     }
   ],
   "brief_stats": {
