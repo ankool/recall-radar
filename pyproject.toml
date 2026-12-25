@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recall-radar"
+version = "0.1.0"
+description = "Early warning of vehicle defects from public NHTSA complaint data"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["agent-harness @ git+https://github.com/ankool/agent-harness@main", "numpy>=1.26", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=1.0"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["recall_radar"]

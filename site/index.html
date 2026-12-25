@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall Radar · early warning of vehicle defects from public NHTSA data</title>
+<meta name="description" content="A walk-forward model that ranks NHTSA owner complaints for early signs of a recall, backtested against recalls filed 2015 to 2026.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="styles.css">
+<script src="panel.js" data-base="data/" data-title="Recall Radar" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Automotive quality · public data · <span id="asof">loading</span></p>
+    <h1>Recall Radar</h1>
+    <p class="lede">Vehicle defects usually reach a recall months after owners start reporting them. Recall Radar reads every complaint filed with NHTSA, ranks each vehicle and component for early signs of a recall, and writes a cited brief for an engineer to review.</p>
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section aria-labelledby="h-score">
+    <div class="sechead">
+      <h2 id="h-score">Backtest against recalls that were filed later</h2>
+      <span class="badge" id="score-badge"></span>
+    </div>
+    <p class="note" id="score-note"></p>
+    <div class="grid2">
+      <figure class="card">
+        <figcaption><b>Precision at each review budget</b><span>Share of alerts followed by a recall within 36 months</span></figcaption>
+        <div class="chart" id="chart-precision" role="img"></div>
+      </figure>
+      <figure class="card">
+        <figcaption><b>Recalls flagged early</b><span>Share of later recalls flagged 1 to 36 months before filing</span></figcaption>
+        <div class="chart" id="chart-coverage" role="img"></div>
+      </figure>
+    </div>
+    <div class="legend" id="legend"></div>
+    <table class="score" id="score-table"><caption class="sr">Scorecard at the default review budget</caption></table>
+  </section>
+
+  <section aria-labelledby="h-watch">
+    <div class="sechead">
+      <h2 id="h-watch">Current watchlist</h2>
+      <span class="badge" id="watch-badge"></span>
+    </div>
+    <p class="note">The newest signals on vehicles and components with no recall filed yet, ranked by the model. Each is a statistical signal for human review, computed the same way for every manufacturer. It is not a finding that a defect exists. Use <kbd>j</kbd> and <kbd>k</kbd> to move, <kbd>Enter</kbd> to open.</p>
+    <div class="tablewrap">
+      <table class="watch" id="watch">
+        <thead><tr><th scope="col">Vehicle</th><th scope="col">Component</th><th scope="col" class="num">Complaints, 6 mo</th><th scope="col" class="num">vs. other vehicles</th><th scope="col" class="num">Model score</th><th scope="col">Severity</th><th scope="col">Review</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <ol class="steps">
+      <li><b>Ingest.</b> All owner complaints NHTSA has received since 1995 and every vehicle recall, from the public flat files. Component names are mapped to one taxonomy so a complaint and a recall about the same part meet.</li>
+      <li><b>Candidates.</b> Each month, every vehicle (make, model, model year) and component with three or more complaints in six months becomes a candidate, unless a recall for it is already filed.</li>
+      <li><b>Features.</b> Volume, growth, acceleration, share against other vehicles (PRR), how concentrated the complaints are on one part, crash and fire share, vehicle age, and the component's recall base rate. No feature names a make or manufacturer.</li>
+      <li><b>Walk-forward model.</b> Gradient-boosted trees. The model that scores a year is trained only on months whose 36-month outcome was known on 1 January of that year, so the backtest never sees the future.</li>
+      <li><b>Alerts.</b> Each method flags its top 20 candidates a month, the size of a review queue a quality team could work, with a 12-month cooldown per series.</li>
+      <li><b>Evidence brief.</b> Redacted complaint text, distinctive terms and severity go to a writer (Claude with structured output, or a deterministic writer offline). Guardrails block any brief with an invented citation, accusatory language or a defect determination.</li>
+    </ol>
+    <div class="grid2">
+      <figure class="card">
+        <figcaption><b>What the model relies on</b><span>Permutation importance, average precision</span></figcaption>
+        <div id="imp"></div>
+      </figure>
+      <div class="card limits">
+        <h3>Limits</h3>
+        <ul>
+          <li>Complaints are unverified owner reports, and counts are not adjusted for vehicles on the road.</li>
+          <li>A recall is the label, so a real defect that never led to a recall counts against the model.</li>
+          <li>Recalls with no prior complaints cannot be flagged and are left out of the coverage figure.</li>
+          <li>The brief supports a person's decision. It never makes one.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <p>Data: <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">NHTSA ODI complaints and recalls</a>, public domain. Personal research project by Ankur Sharma, not affiliated with NHTSA or any manufacturer. Static page: no trackers, no cookies. Review decisions you record stay in this browser.</p>
+  <p><a href="https://github.com/ankool/recall-radar">Source and SDLC record</a></p>
+</footer>
+
+<dialog id="drawer" aria-labelledby="d-title">
+  <form method="dialog" class="dclose"><button aria-label="Close" value="close">Close</button></form>
+  <p class="eyebrow" id="d-eyebrow"></p>
+  <h2 id="d-title"></h2>
+  <div class="decision">
+    <p class="dlabel">Decision required</p>
+    <p id="d-question">Open an engineering investigation into this signal?</p>
+    <div class="dactions">
+      <button type="button" class="btn primary" data-decision="investigate">Open investigation</button>
+      <button type="button" class="btn" data-decision="dismiss">Dismiss</button>
+    </div>
+    <label class="reason" hidden>Reason (required)
+      <textarea rows="2" id="d-reason"></textarea>
+      <span class="err" id="d-err" hidden>Add a reason before you record this decision.</span>
+      <button type="button" class="btn primary" id="d-save">Record decision</button>
+    </label>
+    <p class="drecord" id="d-record" hidden></p>
+  </div>
+  <p id="d-summary"></p>
+  <h3>Evidence</h3>
+  <ul class="evidence" id="d-evidence"></ul>
+  <h3>Complaints cited</h3>
+  <div class="quotes" id="d-quotes"></div>
+  <p class="small" id="d-meta"></p>
+  <button type="button" class="btn ghost" id="d-trace">Show this brief's trace in the panel</button>
+</dialog>
+</body>
+</html>
