@@ -8,7 +8,7 @@ import time
 from collections import Counter, defaultdict
 from dataclasses import asdict
 
-from agent_harness import Badge, GuardrailBlocked, SDLCRecord, Suite, Trace, export_bundle, llm
+from agent_harness import AgentRegistry, Badge, GuardrailBlocked, SDLCRecord, Suite, Trace, export_bundle, llm
 from agent_harness._util import utc_now, write_json
 
 from . import PRODUCT, __version__
@@ -21,6 +21,51 @@ from .ingest import check_layout, iter_complaints, iter_recalls
 from .normalize import month_label
 from .rails import build_rails
 from .series import Store, truncated
+
+DOCS = "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/"
+
+
+def build_agents(llm_on: bool) -> AgentRegistry:
+    reg = AgentRegistry(PRODUCT, "Run Orchestrator",
+                        "Plans the run, starts each agent when its inputs are ready, and records every gate")
+    reg.add("steward", "Data Steward", "Streams NHTSA complaint and recall files, maps component names, checks the layout",
+            glyph="DS")
+    reg.add("miner", "Signal Miner", "Builds monthly candidates and 18 features from data received by each month",
+            glyph="SM", depends_on=["steward"])
+    reg.add("trainer", "Model Trainer", "Trains one gradient-boosted model per test year on outcomes already known",
+            engine="ml", glyph="ML", depends_on=["miner"])
+    reg.add("judge", "Backtest Judge", "Scores model, PRR and count alerts against later recalls; runs the evals",
+            glyph="BJ", depends_on=["trainer"])
+    reg.add("scout", "Watchlist Scout", "Retrains on all known outcomes and ranks this quarter's signals",
+            engine="ml", glyph="WS", depends_on=["trainer"])
+    reg.add("evidence", "Evidence Collector", "Pulls and redacts complaint narratives, finds distinctive terms",
+            glyph="EC", depends_on=["scout"])
+    reg.add("writer", "Brief Writer",
+            "Writes a cited evidence brief with Claude structured output" if llm_on else
+            "Writes a cited evidence brief. Claude when API credentials are set; this run used the deterministic writer",
+            engine="llm" if llm_on else "deterministic", glyph="BW", depends_on=["evidence"],
+            model=llm.DEFAULT_MODEL if llm_on else None)
+    reg.add("sentinel", "Guardrail Sentinel", "Checks every brief for PII, invented citations, loaded language and "
+            "defect determinations; blocks on failure", glyph="GS", depends_on=["writer"])
+    reg.add("publisher", "Publisher", "Writes the site data and the SDLC, eval, telemetry and guardrail records",
+            glyph="PB", depends_on=["judge", "sentinel"])
+    sdlc_agents = [
+        ("req", "Requirements Agent", "requirements", "Problem, users, success measures and non-goals", "01-requirements.md"),
+        ("des", "Design Agent", "design", "Architecture, the ranking decision record and the walk-forward scheme", "02-design.md"),
+        ("bld", "Build Agent", "build", "Pipeline, ranker, briefs, guardrails and site", "03-build.md"),
+        ("tst", "Test Agent", "testing", "Unit tests, eval suite and the honest negatives", "04-testing.md"),
+        ("rev", "Review Agent", "review", "Method, fairness, language and claims review", "05-review.md"),
+        ("sec", "Security Agent", "security", "Threat model, redaction and the guardrail set", "06-security.md"),
+    ]
+    prev = []
+    for aid, name, stage, out, doc in sdlc_agents:
+        a = reg.add(aid, name, f"AI-SDLC {stage} stage", kind="sdlc", engine="llm", glyph=aid.upper(),
+                    depends_on=prev, model="Claude (Claude Code)")
+        a.status, a.output = "done", out
+        a.artifacts = [{"title": doc, "href": DOCS + doc}]
+        prev = [aid]
+    return reg
+
 
 def _nice(word: str) -> str:
     if len(word) <= 3 or any(ch.isdigit() for ch in word) or "-" in word:
@@ -75,17 +120,18 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
 
     trace = Trace(PRODUCT, badge=badge)
     rails = build_rails()
+    agents_reg = build_agents(use_llm and llm.available())
     sdlc = SDLCRecord(PRODUCT)
     store = Store()
 
-    with trace.span("build", "ingest_complaints", source=os.path.basename(complaints)) as sp:
+    with trace.span("build", "ingest_complaints", agent="steward", source=os.path.basename(complaints)) as sp:
         store.add_complaints(iter_complaints(complaints))
         sp.set(complaints=store.n_complaints, series=len(store.cnt),
                first=month_label(store.first_month), last=month_label(store.last_month))
-    with trace.span("build", "ingest_recalls", source=", ".join(map(os.path.basename, recall_paths))) as sp:
+    with trace.span("build", "ingest_recalls", agent="steward", source=", ".join(map(os.path.basename, recall_paths))) as sp:
         store.add_recalls(all_recalls())
         sp.set(recall_rows=store.n_recall_rows, recalled_series=len(store.recalls))
-    with trace.span("testing", "layout_check") as sp:
+    with trace.span("testing", "layout_check", agent="steward") as sp:
         sample_c = []
         for i, c in enumerate(iter_complaints(complaints)):
             if i >= 2000:
@@ -101,7 +147,7 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
     te_lo, te_hi = test_start * 12, data_end
     train_lo = train_from * 12
 
-    with trace.span("build", "candidate_features", window=window, min_count=min_count) as sp:
+    with trace.span("build", "candidate_features", agent="miner", window=window, min_count=min_count) as sp:
         rails.run("input", {"window": window, "min_count": min_count, "k_per_month": k_per_month,
                             "features": ranker.FEATURES}, {"subject": "ranker settings"}, kind="params")
         cands = ranker.candidates(store, train_lo, data_end, window=window, min_count=min_count)
@@ -115,7 +161,7 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
     fits = []
     for year in range(test_start, data_end // 12 + 1):
         cutoff = year * 12 - 1 - horizon
-        with trace.span("design", f"train_model_{year}", train_until=month_label(cutoff)) as sp:
+        with trace.span("design", f"train_model_{year}", agent="trainer", train_until=month_label(cutoff)) as sp:
             idx_tr = [i for i, c in enumerate(cands) if c.month <= cutoff]
             m = ranker.Model(seed=year).fit([cands[i] for i in idx_tr], [y_all[i] for i in idx_tr])
             idx = [i for i, c in enumerate(test_rows) if c.month // 12 == year]
@@ -124,7 +170,7 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
             fits.append({"year": year, "train_until": month_label(cutoff), **m.train_info})
             sp.set(**m.train_info, scored=len(idx))
 
-    with trace.span("testing", "backtest_held_out", period=f"{month_label(te_lo)}..{month_label(te_hi)}",
+    with trace.span("testing", "backtest_held_out", agent="judge", period=f"{month_label(te_lo)}..{month_label(te_hi)}",
                     k_per_month=k_per_month) as sp:
         scorers = {"model": model_scores, "prr": ranker.score_prr(test_rows), "count": ranker.score_count(test_rows)}
         alerts = {name: ranker.top_k_alerts(test_rows, sc, k_per_month) for name, sc in scorers.items()}
@@ -142,7 +188,7 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
         sp.set(**{f"{n}_precision": v.precision for n, v in scores.items()},
                **{f"{n}_coverage": v.coverage for n, v in scores.items()}, lift_ci=lift["ci95"])
 
-    with trace.span("testing", "no_lookahead_check") as sp:
+    with trace.span("testing", "no_lookahead_check", agent="judge") as sp:
         cut = te_lo + (te_hi - te_lo) // 2
         small = truncated(store, cut)
         feat_full = {(c.key, c.month): [round(v, 9) for v in c.x[:-1]] for c in cands if te_lo <= c.month <= cut}
@@ -152,14 +198,14 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
         same = feat_full == feat_cut
         sp.set(cut=month_label(cut), rows_full=len(feat_full), rows_truncated=len(feat_cut), identical=same)
 
-    with trace.span("design", "train_model_current", train_until=month_label(data_end - horizon)) as sp:
+    with trace.span("design", "train_model_current", agent="scout", train_until=month_label(data_end - horizon)) as sp:
         idx_tr = [i for i, c in enumerate(cands) if c.month <= data_end - horizon]
         current = ranker.Model(seed=1).fit([cands[i] for i in idx_tr], [y_all[i] for i in idx_tr])
         importances = current.importances([cands[i] for i in idx_tr], [y_all[i] for i in idx_tr])
         sp.set(**current.train_info, top_feature=importances[0][0])
 
     # Current watchlist: newest alerts on series with no recall yet.
-    with trace.span("build", "watchlist") as sp:
+    with trace.span("build", "watchlist", agent="scout") as sp:
         recent = [c for c in cands if c.month > data_end - watch_months]
         latest: dict = {}
         for c, p in zip(recent, current.predict(recent)):
@@ -172,7 +218,7 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
         keys = {a.key: a for a in watch}
         sp.set(recent_alerts=len(recent), briefed=len(watch))
 
-    with trace.span("build", "collect_evidence", alerts=len(watch)) as sp:
+    with trace.span("build", "collect_evidence", agent="evidence", alerts=len(watch)) as sp:
         rows = defaultdict(list)
         labels: dict = {}
         bg: dict[str, Counter] = defaultdict(Counter)
@@ -193,22 +239,26 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
     use_llm = use_llm and llm.available()
     for a in watch:
         k = a.key
-        with trace.span("build", "evidence_brief", subject=f"{k[2]} {k[0]} {k[1]} / {k[3]}") as sp:
+        subject = f"{k[2]} {k[0]} {k[1]} / {k[3]}"
+        with trace.span("build", "evidence_brief", agent="writer", subject=subject) as sp:
             ev = build_evidence(k, a.month, window, rows[k], bg[k[3]], bg_n[k[3]])
-            r = evaluate_series(store, k, a.month, Params(window=window, min_count=1))
-            a_, prr, low, growth = r
+            a_, prr, low, growth = evaluate_series(store, k, a.month, Params(window=window, min_count=1))
             stats = {"prr": round(prr, 2), "prr_low": round(low, 2), "growth": round(growth, 2),
                      "window_complaints": a_, "recall_probability_36m": a.score}
+            disp = display_name(k, labels.get(k, ""))
             try:
-                rails.run("input", ev, {"subject": sp.attrs["subject"]}, kind="evidence")
-                b, mode = write_brief(sp, ev, stats, use_llm, display_name(k, labels.get(k, "")))
-                rails.run("output", b, {"subject": sp.attrs["subject"], "odinos": ev["odinos"]}, kind="brief")
+                with trace.span("security", "check_evidence", agent="sentinel", subject=subject):
+                    rails.run("input", ev, {"subject": subject}, kind="evidence")
+                b, mode = write_brief(sp, ev, stats, use_llm, disp)
+                agents_reg.handoff("writer", "sentinel", subject)
+                with trace.span("security", "check_brief", agent="sentinel", subject=subject):
+                    rails.run("output", b, {"subject": subject, "odinos": ev["odinos"]}, kind="brief")
                 brief_stats["published"] += 1
                 brief_stats[mode] += 1
                 briefs.append({"alert": a.to_dict(), "alert_month": month_label(a.month), "stats": stats,
-                               "display": display_name(k, labels.get(k, "")),
-                               "brief": b, "evidence": {k2: ev[k2] for k2 in ("complaints", "crashes", "fires",
-                               "injuries", "deaths", "terms", "subcomponents", "quotes")},
+                               "display": disp, "brief": b,
+                               "evidence": {k2: ev[k2] for k2 in ("complaints", "crashes", "fires", "injuries",
+                                                                  "deaths", "terms", "subcomponents", "quotes")},
                                "trace_span": sp.id})
             except GuardrailBlocked as gb:
                 brief_stats["blocked"] += 1
@@ -296,7 +346,17 @@ def run(complaints: str, recalls, out_dir: str, *, badge: Badge, source: str,
         "scorecard": {n: v.to_dict() for n, v in scores.items()}, "curve": curve, "lift": lift,
         "watchlist": briefs, "brief_stats": dict(brief_stats), "llm": use_llm,
     }
-    with trace.span("review", "export_site_data", out=out_dir):
+    for src, dst, item in (("steward", "miner", f"{store.n_complaints:,} complaints, {store.n_recall_rows:,} recall rows"),
+                           ("miner", "trainer", f"{len(cands):,} candidate months"),
+                           ("trainer", "judge", f"{len(fits)} yearly models"),
+                           ("trainer", "scout", "training rows and labels"),
+                           ("scout", "evidence", f"{len(watch)} watchlist alerts"),
+                           ("evidence", "writer", f"{sum(len(v) for v in rows.values())} redacted narratives"),
+                           ("sentinel", "publisher", f"{brief_stats['published']} briefs passed"),
+                           ("judge", "publisher", f"{len(ev_result.cases)} eval cases")):
+        agents_reg.handoff(src, dst, item)
+    with trace.span("review", "export_site_data", agent="publisher", out=out_dir):
         write_json(os.path.join(out_dir, "results.json"), results)
-    export_bundle(out_dir, sdlc=sdlc, trace=trace, evals=[ev_result], guardrails=rails)
+    agents_reg.from_trace(trace)
+    export_bundle(out_dir, sdlc=sdlc, trace=trace, evals=[ev_result], guardrails=rails, agents=agents_reg)
     return results

@@ -1,0 +1,3190 @@
+{
+  "product": "recall-radar",
+  "version": "0.1.0",
+  "generated": "2026-12-25T00:10:15.750Z",
+  "badge": "MEASURED",
+  "source": "NHTSA ODI flat files",
+  "data": {
+    "complaints": 1981724,
+    "recall_rows": 248259,
+    "first_month": "1995-01",
+    "last_month": "2026-12"
+  },
+  "params": {
+    "window": 6,
+    "min_count": 3,
+    "k_per_month": 20,
+    "cooldown": 12
+  },
+  "train_from": "2003-01",
+  "test": [
+    "2015-01",
+    "2026-12"
+  ],
+  "horizon_months": 36,
+  "models": [
+    {
+      "year": 2015,
+      "train_until": "2011-12",
+      "rows": 159604,
+      "positives": 10177,
+      "iterations": 300
+    },
+    {
+      "year": 2016,
+      "train_until": "2012-12",
+      "rows": 180791,
+      "positives": 12510,
+      "iterations": 300
+    },
+    {
+      "year": 2017,
+      "train_until": "2013-12",
+      "rows": 205706,
+      "positives": 15626,
+      "iterations": 300
+    },
+    {
+      "year": 2018,
+      "train_until": "2014-12",
+      "rows": 242278,
+      "positives": 18364,
+      "iterations": 300
+    },
+    {
+      "year": 2019,
+      "train_until": "2015-12",
+      "rows": 275585,
+      "positives": 20615,
+      "iterations": 300
+    },
+    {
+      "year": 2020,
+      "train_until": "2016-12",
+      "rows": 301822,
+      "positives": 22292,
+      "iterations": 300
+    },
+    {
+      "year": 2021,
+      "train_until": "2017-12",
+      "rows": 324750,
+      "positives": 23958,
+      "iterations": 300
+    },
+    {
+      "year": 2022,
+      "train_until": "2018-12",
+      "rows": 349228,
+      "positives": 26156,
+      "iterations": 300
+    },
+    {
+      "year": 2023,
+      "train_until": "2019-12",
+      "rows": 378064,
+      "positives": 28311,
+      "iterations": 300
+    },
+    {
+      "year": 2024,
+      "train_until": "2020-12",
+      "rows": 402332,
+      "positives": 30038,
+      "iterations": 300
+    },
+    {
+      "year": 2025,
+      "train_until": "2021-12",
+      "rows": 421579,
+      "positives": 31673,
+      "iterations": 300
+    },
+    {
+      "year": 2026,
+      "train_until": "2022-12",
+      "rows": 439110,
+      "positives": 33026,
+      "iterations": 300
+    }
+  ],
+  "features": [
+    "log_count",
+    "log_prior",
+    "growth",
+    "accel",
+    "log_cum",
+    "log_prr",
+    "log_prr_low",
+    "vehicle_share",
+    "log_vehicle_window",
+    "severe_share",
+    "top_sub_share",
+    "n_subs",
+    "age_months",
+    "months_active",
+    "pct_count",
+    "pct_prr_low",
+    "pct_vehicle",
+    "group_base_rate"
+  ],
+  "importances": [
+    [
+      "group_base_rate",
+      0.267
+    ],
+    [
+      "log_cum",
+      0.1018
+    ],
+    [
+      "age_months",
+      0.0953
+    ],
+    [
+      "months_active",
+      0.0729
+    ],
+    [
+      "top_sub_share",
+      0.0608
+    ],
+    [
+      "vehicle_share",
+      0.0486
+    ],
+    [
+      "pct_count",
+      0.048
+    ],
+    [
+      "severe_share",
+      0.0477
+    ],
+    [
+      "pct_vehicle",
+      0.0432
+    ],
+    [
+      "log_prr",
+      0.0379
+    ],
+    [
+      "pct_prr_low",
+      0.037
+    ],
+    [
+      "log_vehicle_window",
+      0.0277
+    ],
+    [
+      "log_count",
+      0.0224
+    ],
+    [
+      "log_prior",
+      0.0205
+    ],
+    [
+      "log_prr_low",
+      0.0153
+    ],
+    [
+      "n_subs",
+      0.0101
+    ],
+    [
+      "accel",
+      0.0068
+    ],
+    [
+      "growth",
+      0.0056
+    ]
+  ],
+  "scorecard": {
+    "model": {
+      "method": "model",
+      "alerts": 2160,
+      "hits": 416,
+      "precision": 0.1926,
+      "recalls_in_window": 45864,
+      "detectable": 3267,
+      "covered": 407,
+      "coverage": 0.1246,
+      "median_lead_months": 10,
+      "false_alarms_per_month": 16.15,
+      "examples": [
+        {
+          "key": [
+            "BMW",
+            "328I",
+            2011,
+            "AIR BAGS"
+          ],
+          "alert": "2017-01",
+          "recall": "2020-01",
+          "campaign": "20V017000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "BMW",
+            "328I",
+            2010,
+            "AIR BAGS"
+          ],
+          "alert": "2017-01",
+          "recall": "2020-01",
+          "campaign": "20V017000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "BMW",
+            "335I",
+            2011,
+            "AIR BAGS"
+          ],
+          "alert": "2017-01",
+          "recall": "2020-01",
+          "campaign": "20V017000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "GMC",
+            "SIERRA1500",
+            2010,
+            "AIR BAGS"
+          ],
+          "alert": "2018-02",
+          "recall": "2021-02",
+          "campaign": "21V054000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "CADILLAC",
+            "ESCALADE",
+            2007,
+            "AIR BAGS"
+          ],
+          "alert": "2018-02",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "HONDA",
+            "ACCORD",
+            2018,
+            "AIR BAGS"
+          ],
+          "alert": "2023-05",
+          "recall": "2026-05",
+          "campaign": "26V332000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "BMW",
+            "328I",
+            2012,
+            "AIR BAGS"
+          ],
+          "alert": "2017-02",
+          "recall": "2020-01",
+          "campaign": "20V017000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "GMC",
+            "SIERRA1500",
+            2011,
+            "AIR BAGS"
+          ],
+          "alert": "2018-03",
+          "recall": "2021-02",
+          "campaign": "21V054000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "RAM",
+            "1500",
+            2014,
+            "FUEL/PROPULSION SYSTEM"
+          ],
+          "alert": "2019-07",
+          "recall": "2022-06",
+          "campaign": "22V406000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "TESLA",
+            "MODELX",
+            2016,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2021-01",
+          "recall": "2023-12",
+          "campaign": "23V838000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "TESLA",
+            "MODELS",
+            2016,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2021-01",
+          "recall": "2023-12",
+          "campaign": "23V838000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "RAM",
+            "2500",
+            2018,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2021-12",
+          "recall": "2024-11",
+          "campaign": "24V896000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "VOLVO",
+            "XC60",
+            2022,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2022-04",
+          "recall": "2025-03",
+          "campaign": "25V179000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "HONDA",
+            "ACCORD",
+            2019,
+            "AIR BAGS"
+          ],
+          "alert": "2023-06",
+          "recall": "2026-05",
+          "campaign": "26V332000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "BMW",
+            "335I",
+            2012,
+            "AIR BAGS"
+          ],
+          "alert": "2017-03",
+          "recall": "2020-01",
+          "campaign": "20V017000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "GMC",
+            "YUKON",
+            2011,
+            "AIR BAGS"
+          ],
+          "alert": "2018-04",
+          "recall": "2021-02",
+          "campaign": "21V054000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SILVERADO2500",
+            2011,
+            "AIR BAGS"
+          ],
+          "alert": "2018-04",
+          "recall": "2021-02",
+          "campaign": "21V054000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SILVERADO1500",
+            2007,
+            "AIR BAGS"
+          ],
+          "alert": "2018-04",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "SUBARU",
+            "ASCENT",
+            2020,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2020-02",
+          "recall": "2022-12",
+          "campaign": "22V907000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "TESLA",
+            "MODELS",
+            2014,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2021-02",
+          "recall": "2023-12",
+          "campaign": "23V838000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "NISSAN",
+            "ROGUE",
+            2018,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2020-04",
+          "recall": "2023-02",
+          "campaign": "23V093000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "HONDA",
+            "CIVIC",
+            2012,
+            "AIR BAGS"
+          ],
+          "alert": "2024-01",
+          "recall": "2026-11",
+          "campaign": "26V765000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "HONDA",
+            "CIVIC",
+            2013,
+            "AIR BAGS"
+          ],
+          "alert": "2024-01",
+          "recall": "2026-11",
+          "campaign": "26V765000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SILVERADO1500",
+            2014,
+            "ELECTRONIC STABILITY CONTROL (ESC)"
+          ],
+          "alert": "2017-01",
+          "recall": "2019-10",
+          "campaign": "19V761000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "BMW",
+            "335I",
+            2008,
+            "AIR BAGS"
+          ],
+          "alert": "2017-04",
+          "recall": "2020-01",
+          "campaign": "20V017000",
+          "lead_months": 33
+        }
+      ]
+    },
+    "prr": {
+      "method": "prr",
+      "alerts": 2160,
+      "hits": 269,
+      "precision": 0.1245,
+      "recalls_in_window": 45864,
+      "detectable": 3267,
+      "covered": 255,
+      "coverage": 0.0781,
+      "median_lead_months": 10,
+      "false_alarms_per_month": 17.51,
+      "examples": [
+        {
+          "key": [
+            "MERCURY",
+            "MILAN",
+            2007,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2016-12",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "MERCURY",
+            "MILAN",
+            2008,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2016-12",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "MERCURY",
+            "MILAN",
+            2009,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2016-12",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SILVERADO1500",
+            2014,
+            "ELECTRONIC STABILITY CONTROL (ESC)"
+          ],
+          "alert": "2016-11",
+          "recall": "2019-10",
+          "campaign": "19V761000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "FORD",
+            "FUSION",
+            2007,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-01",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "FORD",
+            "FUSION",
+            2008,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-01",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SUBURBAN",
+            2008,
+            "AIR BAGS"
+          ],
+          "alert": "2018-03",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2016,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-08",
+          "recall": "2020-06",
+          "campaign": "20V332000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "CADILLAC",
+            "ESCALADE",
+            2007,
+            "AIR BAGS"
+          ],
+          "alert": "2018-04",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "TESLA",
+            "MODELX",
+            2017,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2021-02",
+          "recall": "2023-12",
+          "campaign": "23V838000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "VOLT",
+            2013,
+            "AIR BAGS"
+          ],
+          "alert": "2020-09",
+          "recall": "2023-07",
+          "campaign": "23V516000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2018,
+            "LATCHES/LOCKS/LINKAGES"
+          ],
+          "alert": "2019-03",
+          "recall": "2021-12",
+          "campaign": "21V983000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "GMC",
+            "SIERRA1500",
+            2011,
+            "AIR BAGS"
+          ],
+          "alert": "2018-05",
+          "recall": "2021-02",
+          "campaign": "21V054000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "GMC",
+            "SIERRA1500",
+            2008,
+            "AIR BAGS"
+          ],
+          "alert": "2018-05",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "HONDA",
+            "CIVIC",
+            2012,
+            "AIR BAGS"
+          ],
+          "alert": "2024-02",
+          "recall": "2026-11",
+          "campaign": "26V765000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "VOLKSWAGEN",
+            "JETTA",
+            2012,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2016-12",
+          "recall": "2019-08",
+          "campaign": "19V615000",
+          "lead_months": 32
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2015,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-10",
+          "recall": "2020-06",
+          "campaign": "20V332000",
+          "lead_months": 32
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "EQUINOX",
+            2014,
+            "VISIBILITY"
+          ],
+          "alert": "2019-07",
+          "recall": "2022-03",
+          "campaign": "22V165000",
+          "lead_months": 32
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "EQUINOX",
+            2015,
+            "VISIBILITY"
+          ],
+          "alert": "2019-07",
+          "recall": "2022-03",
+          "campaign": "22V165000",
+          "lead_months": 32
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2017,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-11",
+          "recall": "2020-06",
+          "campaign": "20V332000",
+          "lead_months": 31
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SILVERADO1500",
+            2007,
+            "AIR BAGS"
+          ],
+          "alert": "2018-07",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 31
+        },
+        {
+          "key": [
+            "HYUNDAI",
+            "SANTAFE",
+            2015,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2021-02",
+          "recall": "2023-09",
+          "campaign": "23V651000",
+          "lead_months": 31
+        },
+        {
+          "key": [
+            "FORD",
+            "EDGE",
+            2016,
+            "STEERING"
+          ],
+          "alert": "2017-02",
+          "recall": "2019-08",
+          "campaign": "19V632000",
+          "lead_months": 30
+        },
+        {
+          "key": [
+            "FORD",
+            "FUSION",
+            2009,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-07",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 29
+        },
+        {
+          "key": [
+            "HONDA",
+            "CRV",
+            2018,
+            "FUEL/PROPULSION SYSTEM"
+          ],
+          "alert": "2018-10",
+          "recall": "2021-03",
+          "campaign": "21V215000",
+          "lead_months": 29
+        }
+      ]
+    },
+    "count": {
+      "method": "count",
+      "alerts": 2160,
+      "hits": 311,
+      "precision": 0.144,
+      "recalls_in_window": 45864,
+      "detectable": 3267,
+      "covered": 292,
+      "coverage": 0.0894,
+      "median_lead_months": 10.0,
+      "false_alarms_per_month": 17.12,
+      "examples": [
+        {
+          "key": [
+            "FORD",
+            "FUSION",
+            2007,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2016-12",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "MERCURY",
+            "MILAN",
+            2007,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2016-12",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "MERCURY",
+            "MILAN",
+            2008,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2016-12",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "GMC",
+            "YUKONXL",
+            2008,
+            "AIR BAGS"
+          ],
+          "alert": "2018-02",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "RAM",
+            "1500",
+            2015,
+            "FUEL/PROPULSION SYSTEM"
+          ],
+          "alert": "2019-06",
+          "recall": "2022-06",
+          "campaign": "22V406000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "TESLA",
+            "MODELX",
+            2017,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2020-12",
+          "recall": "2023-12",
+          "campaign": "23V838000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2014,
+            "POWER TRAIN"
+          ],
+          "alert": "2021-06",
+          "recall": "2024-06",
+          "campaign": "24V444000",
+          "lead_months": 36
+        },
+        {
+          "key": [
+            "FORD",
+            "FUSION",
+            2008,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-01",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "MERCURY",
+            "MILAN",
+            2009,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-01",
+          "recall": "2019-12",
+          "campaign": "19V904000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "AVALANCHE",
+            2010,
+            "AIR BAGS"
+          ],
+          "alert": "2018-03",
+          "recall": "2021-02",
+          "campaign": "21V054000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SUBURBAN",
+            2007,
+            "AIR BAGS"
+          ],
+          "alert": "2018-03",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "GMC",
+            "SIERRA1500",
+            2007,
+            "AIR BAGS"
+          ],
+          "alert": "2018-03",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "RAM",
+            "1500",
+            2014,
+            "FUEL/PROPULSION SYSTEM"
+          ],
+          "alert": "2019-07",
+          "recall": "2022-06",
+          "campaign": "22V406000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "FORD",
+            "MAVERICKHYBRID",
+            2022,
+            "POWER TRAIN"
+          ],
+          "alert": "2023-01",
+          "recall": "2025-12",
+          "campaign": "25V881000",
+          "lead_months": 35
+        },
+        {
+          "key": [
+            "JEEP",
+            "CHEROKEE",
+            2015,
+            "VEHICLE SPEED CONTROL"
+          ],
+          "alert": "2015-07",
+          "recall": "2018-05",
+          "campaign": "18V332000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "VOLKSWAGEN",
+            "JETTA",
+            2012,
+            "ELECTRICAL SYSTEM"
+          ],
+          "alert": "2016-10",
+          "recall": "2019-08",
+          "campaign": "19V615000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2015,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-08",
+          "recall": "2020-06",
+          "campaign": "20V332000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2016,
+            "SERVICE BRAKES"
+          ],
+          "alert": "2017-08",
+          "recall": "2020-06",
+          "campaign": "20V332000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "TAHOE",
+            2009,
+            "AIR BAGS"
+          ],
+          "alert": "2018-04",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "RAM",
+            "1500",
+            2016,
+            "FUEL/PROPULSION SYSTEM"
+          ],
+          "alert": "2019-08",
+          "recall": "2022-06",
+          "campaign": "22V406000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "FORD",
+            "F150",
+            2016,
+            "POWER TRAIN"
+          ],
+          "alert": "2023-06",
+          "recall": "2026-04",
+          "campaign": "26V237000",
+          "lead_months": 34
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "TAHOE",
+            2007,
+            "AIR BAGS"
+          ],
+          "alert": "2018-05",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "SILVERADO1500",
+            2008,
+            "AIR BAGS"
+          ],
+          "alert": "2018-05",
+          "recall": "2021-02",
+          "campaign": "21V050000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "FORD",
+            "FOCUS",
+            2017,
+            "ENGINE"
+          ],
+          "alert": "2021-03",
+          "recall": "2023-12",
+          "campaign": "23V905000",
+          "lead_months": 33
+        },
+        {
+          "key": [
+            "CHEVROLET",
+            "VOLT",
+            2013,
+            "AIR BAGS"
+          ],
+          "alert": "2020-10",
+          "recall": "2023-07",
+          "campaign": "23V516000",
+          "lead_months": 33
+        }
+      ]
+    }
+  },
+  "curve": [
+    {
+      "k": 5,
+      "model": {
+        "precision": 0.2037,
+        "coverage": 0.034
+      },
+      "prr": {
+        "precision": 0.1648,
+        "coverage": 0.0275
+      },
+      "count": {
+        "precision": 0.1852,
+        "coverage": 0.0328
+      }
+    },
+    {
+      "k": 10,
+      "model": {
+        "precision": 0.2083,
+        "coverage": 0.0698
+      },
+      "prr": {
+        "precision": 0.1509,
+        "coverage": 0.0478
+      },
+      "count": {
+        "precision": 0.163,
+        "coverage": 0.0563
+      }
+    },
+    {
+      "k": 20,
+      "model": {
+        "precision": 0.1926,
+        "coverage": 0.1246
+      },
+      "prr": {
+        "precision": 0.1245,
+        "coverage": 0.0781
+      },
+      "count": {
+        "precision": 0.144,
+        "coverage": 0.0894
+      }
+    },
+    {
+      "k": 40,
+      "model": {
+        "precision": 0.1655,
+        "coverage": 0.2081
+      },
+      "prr": {
+        "precision": 0.106,
+        "coverage": 0.1322
+      },
+      "count": {
+        "precision": 0.1273,
+        "coverage": 0.146
+      }
+    },
+    {
+      "k": 80,
+      "model": {
+        "precision": 0.1373,
+        "coverage": 0.3349
+      },
+      "prr": {
+        "precision": 0.0869,
+        "coverage": 0.2143
+      },
+      "count": {
+        "precision": 0.1089,
+        "coverage": 0.2403
+      }
+    }
+  ],
+  "lift": {
+    "mean": 0.0483,
+    "ci95": [
+      0.0208,
+      0.075
+    ],
+    "months": 108
+  },
+  "watchlist": [
+    {
+      "alert": {
+        "key": [
+          "HONDA",
+          "CIVIC",
+          2013,
+          "AIR BAGS"
+        ],
+        "month": 24321,
+        "a": 5,
+        "prr": 0.0,
+        "prr_low": 10.293,
+        "score": 0.7787,
+        "method": "model"
+      },
+      "alert_month": "2026-10",
+      "stats": {
+        "prr": 18.07,
+        "prr_low": 10.29,
+        "growth": 1.25,
+        "window_complaints": 5,
+        "recall_probability_36m": 0.7787
+      },
+      "display": {
+        "make": "Honda",
+        "model": "Civic",
+        "year": 2013,
+        "component": "Air Bags"
+      },
+      "brief": {
+        "headline": "Rising air bags complaints, 2013 Honda Civic",
+        "signal_summary": "Complaints about air bags rose to 5 in 6 months, 1.2 times the prior period. The share is 18.1 times the rate for the same component on other vehicles (95% lower bound 10.3).",
+        "failure_mode": "Narratives most often mention: under, warning, illuminated, driver, system.",
+        "evidence": [
+          {
+            "claim": "5 complaints on air bags in the 6 months to 2026-10, 18.1 times the share seen across other vehicles.",
+            "odinos": [
+              "11745722",
+              "11750205",
+              "11756064",
+              "11759099",
+              "11761178"
+            ]
+          },
+          {
+            "claim": "Most cite air bags; recurring words: under, warning, illuminated, driver, system.",
+            "odinos": [
+              "11745722",
+              "11756064",
+              "11759099",
+              "11750205"
+            ]
+          }
+        ],
+        "severity": "routine",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 5,
+        "crashes": 0,
+        "fires": 0,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "under",
+          "warning",
+          "illuminated",
+          "driver",
+          "system",
+          "side",
+          "owns",
+          "has"
+        ],
+        "subcomponents": [
+          [
+            "AIR BAGS",
+            5
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11745722",
+            "received": "2026-06",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2013 Honda Civic. The contact stated that while operating the vehicle, the driver\u00e2\u0080\u0099s side air bag warning light remained illuminated. The contact stated that the failure was intermittent. The vehicle was taken to the local dealer to be diagnosed, and it was determined that the air bag inflater needed to be replaced. The vehicle was not yet repaired. The manufacturer was not notified of the failure\u2026"
+          },
+          {
+            "odino": "11756064",
+            "received": "2026-08",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Receiving an error message to check my air bag system. Did show - which shows two error codes B0001-13 and B0002-13. Both of which are related to the driver\u00e2\u0080\u0099s side air bag. Spoke to the local Honda dealership which advised me the this issue isn\u00e2\u0080\u0099t covered under a recall or extended warranty - BUT the same issue is covered for passenger side air bags. This MAKES no sense when it is a KNOWN issue - for Honda to not \u2026"
+          },
+          {
+            "odino": "11759099",
+            "received": "2026-08",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2013 Honda Civic. The contact stated that the air bag warning light remained illuminated. The local dealer was contacted; however, the vehicle was not diagnosed. The contact was informed that the VIN was not under recall. The vehicle was not repaired. The manufacturer was notified of the failure and confirmed that the VIN was not under recall. The failure mileage was 192,600."
+          },
+          {
+            "odino": "11750205",
+            "received": "2026-07",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Air Bag light is on.  Dealer said it it probably just a faulty relay switch and turned it off.  It came back on.  I'm listing the date as today, but this has been going on for over 5 years, no incident, but why is light on?  I do not trust the airbag system."
+          },
+          {
+            "odino": "11761178",
+            "received": "2026-08",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Airbag warning"
+          }
+        ]
+      },
+      "trace_span": "sp_eb6fcde65d79"
+    },
+    {
+      "alert": {
+        "key": [
+          "JEEP",
+          "WRANGLER",
+          2024,
+          "FUEL/PROPULSION SYSTEM"
+        ],
+        "month": 24323,
+        "a": 64,
+        "prr": 0.0,
+        "prr_low": 2.513,
+        "score": 0.5599,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 3.12,
+        "prr_low": 2.51,
+        "growth": 1.45,
+        "window_complaints": 64,
+        "recall_probability_36m": 0.5599
+      },
+      "display": {
+        "make": "Jeep",
+        "model": "Wrangler",
+        "year": 2024,
+        "component": "Fuel/Propulsion System"
+      },
+      "brief": {
+        "headline": "Rising fuel/propulsion system complaints, 2024 Jeep Wrangler",
+        "signal_summary": "Complaints about fuel/propulsion system rose to 64 in 6 months, 1.4 times the prior period. The share is 3.1 times the rate for the same component on other vehicles (95% lower bound 2.5).",
+        "failure_mode": "Narratives most often mention: electric, mode, hybrid, power, battery.",
+        "evidence": [
+          {
+            "claim": "64 complaints on fuel/propulsion system in the 6 months to 2026-12, 3.1 times the share seen across other vehicles.",
+            "odinos": [
+              "11748023",
+              "11751106",
+              "11751410",
+              "11751968",
+              "11752808",
+              "11756438"
+            ]
+          },
+          {
+            "claim": "Most cite fuel/propulsion system; recurring words: electric, mode, hybrid, power, battery.",
+            "odinos": [
+              "11772398",
+              "11786325",
+              "11787167",
+              "11765175"
+            ]
+          }
+        ],
+        "severity": "routine",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 64,
+        "crashes": 0,
+        "fires": 0,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "electric",
+          "mode",
+          "hybrid",
+          "power",
+          "battery",
+          "merging",
+          "software",
+          "highway"
+        ],
+        "subcomponents": [
+          [
+            "FUEL/PROPULSION SYSTEM",
+            64
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11772398",
+            "received": "2026-10",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I am reporting a serious safety concern involving my 2024 Jeep Wrangler Rubicon X 4xe following Recall 68C (NHTSA 25V-741).  After the recall software update, my vehicle experienced a significant reduction in electric-mode power and acceleration. Electric mode has become practically unusable and potentially dangerous, especially during highway driving.  Before the update, electric mode provided adequate and predictab\u2026"
+          },
+          {
+            "odino": "11786325",
+            "received": "2026-12",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "COMPONENT/SYSTEM: Hybrid propulsion control software (BPCM, HCP, IDCM, PCM) as reprogrammed by recall 25V-741 (FCA 68C) on 12/4/2026 at 9,208 miles. Vehicle is available for inspection upon request.  WHAT HAPPENED: Before the recall the vehicle drove normally for 9,200 miles. Since the recall, in Electric mode, acceleration no longer matches pedal input. Above about 20 mph there is a dead-pedal zone with almost no re\u2026"
+          },
+          {
+            "odino": "11787167",
+            "received": "2026-12",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "In October 2025, at about 22,800 miles, my 2024 Jeep Wrangler Rubicon X 4xe lost motive power while being driven with my family inside. This matches the defect FCA later recalled as A7C (NHTSA 25V-710): the hybrid control processor can reset while driving and cut motive power without warning. I booked a dealer appointment for October 15, 2025, but the dealer told me no fix was available, so I cancelled it and went ba\u2026"
+          },
+          {
+            "odino": "11765175",
+            "received": "2026-09",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "After the 68C recall work, my Jeep Wrangler 4xe no longer feels safe to drive. The vehicle no longer performs the way it did when I purchased it and now frequently behaves erratically, putting my wife and me in situations that are unsafe on public roads. Some of this behavior also appears potentially harmful to the vehicle\u00e2\u0080\u0099s components.  Personal safety concerns: On multiple occasions, the vehicle has limited avail\u2026"
+          },
+          {
+            "odino": "11765601",
+            "received": "2026-09",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Since taking my Jeep to the dealership for the 68C recall, 12/22/2025, I have noticed a significant decrease in both power and electric performance.   Before the recall, while driving in Hybrid mode with a fully charged battery, I could travel to a town approximately 20 miles away and remain in electric mode for most of the trip there and back. Since the recall was completed, the vehicle no longer stays in electric m\u2026"
+          },
+          {
+            "odino": "11770542",
+            "received": "2026-10",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I own a 2024 Jeep Wrangler 4xe Sport S that has experienced a significant and potentially dangerous reduction in propulsion power following the completion of Recall 68C (NHTSA Campaign 25V741000) by an authorized Jeep dealership. These problems began after the recall software update and were not present beforehand.  Since the recall repair, the vehicle has substantially reduced electric-motor acceleration. While oper\u2026"
+          },
+          {
+            "odino": "11774226",
+            "received": "2026-10",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Since the 68C Recall software update was performed on my Jeep, the vehicle has experienced recurring, unexpected losses of motive power while driving in Electric Mode. During these events, pressing the accelerator yields no response. Moments later, an \"Electric Mode Unavailable\" warning displays, followed by the gasoline engine starting and causing the vehicle to surge forward. This phenomenon occurs unpredictably\u00e2\u0080\u0094\u2026"
+          },
+          {
+            "odino": "11782242",
+            "received": "2026-12",
+            "component": "FUEL/PROPULSION SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "My 2024 Jeep Wrangler 4xe experiences recurring, unexpected loss of electric propulsion and reduced acceleration while driving, particularly at highway speeds and on uphill grades. The vehicle displays a message indicating that Electric mode is unavailable, accompanied by a noticeable reduction in power. This creates a significant safety hazard when maintaining highway speeds, merging, passing, or accelerating in tra\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_51954a5c0eb5"
+    },
+    {
+      "alert": {
+        "key": [
+          "FORD",
+          "FUSIONHYBRID",
+          2016,
+          "BACK OVER PREVENTION"
+        ],
+        "month": 24323,
+        "a": 7,
+        "prr": 0.0,
+        "prr_low": 20.448,
+        "score": 0.5097,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 29.36,
+        "prr_low": 20.45,
+        "growth": 14.0,
+        "window_complaints": 7,
+        "recall_probability_36m": 0.5097
+      },
+      "display": {
+        "make": "Ford",
+        "model": "Fusion Hybrid",
+        "year": 2016,
+        "component": "Back Over Prevention"
+      },
+      "brief": {
+        "headline": "Rising back over prevention complaints, 2016 Ford Fusion Hybrid",
+        "signal_summary": "Complaints about back over prevention rose to 8 in 6 months, 14.0 times the prior period. The share is 29.4 times the rate for the same component on other vehicles (95% lower bound 20.4).",
+        "failure_mode": "Narratives most often mention: fusion, october, part, black, rear-view.",
+        "evidence": [
+          {
+            "claim": "8 complaints on back over prevention in the 6 months to 2026-12, 29.4 times the share seen across other vehicles.",
+            "odinos": [
+              "11759458",
+              "11762819",
+              "11763737",
+              "11769821",
+              "11770162",
+              "11776167"
+            ]
+          },
+          {
+            "claim": "Most cite back over prevention; recurring words: fusion, october, part, black, rear-view.",
+            "odinos": [
+              "11763737",
+              "11762819",
+              "11776167",
+              "11776167"
+            ]
+          }
+        ],
+        "severity": "routine",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 8,
+        "crashes": 0,
+        "fires": 0,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "fusion",
+          "october",
+          "part",
+          "black",
+          "rear-view",
+          "support",
+          "say",
+          "notification"
+        ],
+        "subcomponents": [
+          [
+            "BACK OVER PREVENTION",
+            5
+          ],
+          [
+            "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            2
+          ],
+          [
+            "BACK OVER PREVENTION: WARNINGS",
+            1
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11763737",
+            "received": "2026-09",
+            "component": "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I was notified in October 2025 by Ford of a recall (NHTSA Recall 25V695) for my 2016 Ford Fusion's rear-view camera. We have contacted Ford numerous times as we have not received an additional letter stating to take the vehicle in for repair. They are claiming to only have the rear-view camera replacements for the Mustang. The rear-view camera on my vehicle does not work when in reverse (black screen that says to tak\u2026"
+          },
+          {
+            "odino": "11762819",
+            "received": "2026-09",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention). The contact stated that on several occasions while in reverse(R), the rear-view camera operated intermittently for several seconds and then went black. The vehicle was taken to a dealer on several occasions but was not diagnosed or repaired. The dealer informed the contact that the part f\u2026"
+          },
+          {
+            "odino": "11776167",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Rear back up camera no longer works. Screen is distorted or goes black. Occasionally will say \u00e2\u0080\u009ccontact dealership for support\u00e2\u0080\u009d. Part was recalled October 2025. No repairs were made because ford is unable to remedy the situation; parts are unavailable."
+          },
+          {
+            "odino": "11776167",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION: WARNINGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Rear back up camera no longer works. Screen is distorted or goes black. Occasionally will say \u00e2\u0080\u009ccontact dealership for support\u00e2\u0080\u009d. Part was recalled October 2025. No repairs were made because ford is unable to remedy the situation; parts are unavailable."
+          },
+          {
+            "odino": "11759458",
+            "received": "2026-08",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact received notification of NHTSA Campaign Number: 25V695000 (BACK OVER PREVENTION); however, the part to do the recall repair was unavailable. The local dealer was contacted, and it was confirmed that the part to do the recall repair was not available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacture\u2026"
+          },
+          {
+            "odino": "11769821",
+            "received": "2026-10",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, the part to do the recall repair was not yet available. The contact stated that while in reverse(R), the rear-view camera failed to display a clear image. The message \"Camera not Available\" was displayed. The vehicle was taken to a local dealer where it was diagnosed and determin\u2026"
+          },
+          {
+            "odino": "11770162",
+            "received": "2026-10",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact stated that while the vehicle was in reverse, the rear-view camera displayed a blank screen. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, the part to do the recall repair was not yet available. The dealer was contacted by phone. The contact stated that the manufacturer had exceeded a reasonable amount of time fo\u2026"
+          },
+          {
+            "odino": "11779137",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, the part to do the recall repair was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. While reversing, the rear-view camera intermittently failed to display an image. The dealer was made aware of the failu\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_51f54c41ca06"
+    },
+    {
+      "alert": {
+        "key": [
+          "FORD",
+          "FUSIONENERGI",
+          2016,
+          "BACK OVER PREVENTION"
+        ],
+        "month": 24323,
+        "a": 7,
+        "prr": 0.0,
+        "prr_low": 24.241,
+        "score": 0.4715,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 32.62,
+        "prr_low": 24.24,
+        "growth": 14.0,
+        "window_complaints": 7,
+        "recall_probability_36m": 0.4715
+      },
+      "display": {
+        "make": "Ford",
+        "model": "Fusion Energi",
+        "year": 2016,
+        "component": "Back Over Prevention"
+      },
+      "brief": {
+        "headline": "Rising back over prevention complaints, 2016 Ford Fusion Energi",
+        "signal_summary": "Complaints about back over prevention rose to 7 in 6 months, 14.0 times the prior period. The share is 32.6 times the rate for the same component on other vehicles (95% lower bound 24.2).",
+        "failure_mode": "Narratives most often mention: fusion, amount, inoperative, notification, yet.",
+        "evidence": [
+          {
+            "claim": "7 complaints on back over prevention in the 6 months to 2026-12, 32.6 times the share seen across other vehicles.",
+            "odinos": [
+              "11747950",
+              "11754521",
+              "11754583",
+              "11767748",
+              "11772435",
+              "11781822"
+            ]
+          },
+          {
+            "claim": "Most cite back over prevention; recurring words: fusion, amount, inoperative, notification, yet.",
+            "odinos": [
+              "11754521",
+              "11754583",
+              "11772435",
+              "11747950"
+            ]
+          }
+        ],
+        "severity": "routine",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 7,
+        "crashes": 0,
+        "fires": 0,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "fusion",
+          "amount",
+          "inoperative",
+          "notification",
+          "yet",
+          "confirmed",
+          "exceeded",
+          "number"
+        ],
+        "subcomponents": [
+          [
+            "BACK OVER PREVENTION",
+            7
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11754521",
+            "received": "2026-08",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact stated that while reversing at an undisclosed speed, the rear-view camera was inoperative. The message \"Be Careful Backing Up \u00e2\u0080\u0093 Rear-view Camera Unavailable - Contact your Local Dealer\" was displayed on the instrument panel. The failure had occurred on several occasions. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); how\u2026"
+          },
+          {
+            "odino": "11754583",
+            "received": "2026-08",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact stated that while reversing at an undisclosed speed, the rear-view camera was inoperative. The message \"Camera not Available - Contact your Dealer\" was displayed on the instrument panel. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, the part to do the recall repair was not yet available. The local dealer was cont\u2026"
+          },
+          {
+            "odino": "11772435",
+            "received": "2026-10",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact stated that while reversing, the message \"Beware of your Surroundings \u00e2\u0080\u0093 Rear-view Camera is Inoperative\" was displayed. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, the part to do the recall repair was not yet available. The local dealer was contacted and confirmed that the part was not yet available. The cont\u2026"
+          },
+          {
+            "odino": "11747950",
+            "received": "2026-07",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, the part to do the recall repair was not yet available. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The contact stated that while reversing, the rearview camera failed to properly display an image. The dealer was made a\u2026"
+          },
+          {
+            "odino": "11767748",
+            "received": "2026-09",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, the part to do the recall repair was unavailable. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The contact stated that while in reverse, the back over prevention camera display an upside-down image of the rear of the veh\u2026"
+          },
+          {
+            "odino": "11781822",
+            "received": "2026-12",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact received notification of NHTSA Campaign Number: 25V695000 (BACK OVER PREVENTION); however, the part to do the recall repair was not yet available. The local dealer was contacted. The contact stated that the manufacturer had exceeded a reasonable amount of time for the recall repair. The manufacturer was made aware of the issue. The contact stated that the vehicle had e\u2026"
+          },
+          {
+            "odino": "11783603",
+            "received": "2026-12",
+            "component": "BACK OVER PREVENTION",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The contact owns a 2016 Ford Fusion. The contact stated that while reversing, the rear-view camera screen was blank and failed to provide an image at the rear of the vehicle. The contact received notification of NHTSA Campaign Number: 25V695000 (Back Over Prevention); however, an extended amount of time had passed while waiting for parts to become available. The contact contacted the local dealer and was informed tha\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_9e4197e51c08"
+    },
+    {
+      "alert": {
+        "key": [
+          "TESLA",
+          "MODEL3",
+          2019,
+          "AIR BAGS"
+        ],
+        "month": 24323,
+        "a": 15,
+        "prr": 0.0,
+        "prr_low": 4.819,
+        "score": 0.4613,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 7.52,
+        "prr_low": 4.82,
+        "growth": 2.14,
+        "window_complaints": 15,
+        "recall_probability_36m": 0.4613
+      },
+      "display": {
+        "make": "Tesla",
+        "model": "Model 3",
+        "year": 2019,
+        "component": "Air Bags"
+      },
+      "brief": {
+        "headline": "Rising air bags complaints, 2019 Tesla Model 3",
+        "signal_summary": "Complaints about air bags rose to 15 in 6 months, 2.1 times the prior period. The share is 7.5 times the rate for the same component on other vehicles (95% lower bound 4.8).",
+        "failure_mode": "Narratives most often mention: classification, compatibility, restraint, ocs, alert.",
+        "evidence": [
+          {
+            "claim": "15 complaints on air bags in the 6 months to 2026-12, 7.5 times the share seen across other vehicles.",
+            "odinos": [
+              "11749648",
+              "11751877",
+              "11753364",
+              "11756690",
+              "11759451",
+              "11759459"
+            ]
+          },
+          {
+            "claim": "2 report a crash, 0 a fire, 3 injuries.",
+            "odinos": [
+              "11765845",
+              "11767082"
+            ]
+          },
+          {
+            "claim": "Most cite air bags; recurring words: classification, compatibility, restraint, ocs, alert.",
+            "odinos": [
+              "11765845",
+              "11767082",
+              "11753364",
+              "11769274"
+            ]
+          }
+        ],
+        "severity": "high",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 15,
+        "crashes": 2,
+        "fires": 0,
+        "injuries": 3,
+        "deaths": 0,
+        "terms": [
+          "classification",
+          "compatibility",
+          "restraint",
+          "ocs",
+          "alert",
+          "occupant",
+          "system",
+          "seat"
+        ],
+        "subcomponents": [
+          [
+            "AIR BAGS",
+            15
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11765845",
+            "received": "2026-09",
+            "component": "AIR BAGS",
+            "crash": true,
+            "fire": false,
+            "injured": 2,
+            "text": "On September 12, 2026, at approximately 2:05 PM, while operating on Full Self-Driving (FSD v14.1 Lite) on Hardware 3 (HW3), the vehicle experienced a critical, unprompted loss of path control. While traveling on the highway, the vehicle sharply veered off the left side of the roadway, caught air, and violently impacted an emergency barrier, resulting in the destruction of 9 steel poles and causing physical injuries t\u2026"
+          },
+          {
+            "odino": "11767082",
+            "received": "2026-09",
+            "component": "AIR BAGS",
+            "crash": true,
+            "fire": false,
+            "injured": 1,
+            "text": "On September 22, 2026, my 2019 Tesla Model 3 was involved in a very low-speed front collision. The Tesla Vehicle Data Report records the front collision event at approximately 23:21:26.933 and shows vehicle speed of approximately 2\u00e2\u0080\u00933 mph at the time of the recorded collision.  Despite the extremely low recorded vehicle speed, the vehicle\u00e2\u0080\u0099s airbags deployed. The airbag deployment caused an eyebrow/facial laceratio\u2026"
+          },
+          {
+            "odino": "11753364",
+            "received": "2026-07",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The Front Passenger Safety Restraint System failed prematurely on my 2019 Tesla Model 3 at only 23,105 miles, triggering the alert 'Alerts - Seats - Front passenger safety restraint system issue/Service is required' and disabling passenger airbag functionality. Upon inspection, Tesla Service quoted $1,285.13 out-of-pocket to repair the system. While the root failure involves a $12 occupant occupancy sensor (Part #109\u2026"
+          },
+          {
+            "odino": "11769274",
+            "received": "2026-10",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "My 2019 Tesla Model 3 (approx. 95,000 miles) displays a persistent 'Front passenger safety restraint system' alert. The car drives normally and there has been no crash, fire, or injury. Tesla Service's estimate lists $631.60 for the alert diagnosis, $458.50 to replace the front passenger seat Occupant Classification System (OCS), and $699.44 to update the front passenger airbag for compatibility, an update Tesla's ow\u2026"
+          },
+          {
+            "odino": "11772264",
+            "received": "2026-10",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "1. Component/System Failed: Supplemental Restraint System (SRS) \u00e2\u0080\u0094 Front Passenger Seat Occupant Classification System (OCS) / Occupant Sensor. Component intact and available for inspection upon request.  2. Safety Risk: Failure disables or compromises front passenger airbag deployment and seat belt pretensioner logic. In a crash, the vehicle may fail to deploy the airbag/pretensioner for an adult passenger or deplo\u2026"
+          },
+          {
+            "odino": "11775729",
+            "received": "2026-11",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "2019 Tesla Model 3. In September 2022, Tesla Service Jacksonville replaced the entire front passenger seat assembly after a front passenger restraint fault alert; invoice [vin]. In October 2026, the same front passenger restraint fault returned. Tesla's estimate is $1,608.94 for diagnostics, airbag compatibility update, and occupant classification sensor replacement. Goodwill was denied on October 26, 2026, and on No\u2026"
+          },
+          {
+            "odino": "11749648",
+            "received": "2026-07",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I am getting an electrical fault which has disabled my front passenger seat airbags. They need to replace the wiring, which means they also now need to replace the passenger airbag itself because wiring has changed and the old airbag is not compatible with the new wiring.   Replace Occupant Classification System (OCS) of Front Passenger Seat while Servicing Subcomponents Update Front Passenger Airbag to Maintain Comp\u2026"
+          },
+          {
+            "odino": "11751877",
+            "received": "2026-07",
+            "component": "AIR BAGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Front passenger Occupant Classification System (OCS) failed on its own, without accident, misuse, or modification, at low mileage. The fault disables proper airbag deployment logic for the front passenger seat. Tesla has issued multiple service bulletins acknowledging this as a known condition.  [redacted]Vehicle Identification Number (VIN):[redacted] [[redacted]] [redacted]Model Year:[redacted] 2019 [redacted]Make:[\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_c7d167554a2c"
+    },
+    {
+      "alert": {
+        "key": [
+          "CHEVROLET",
+          "SILVERADO1500",
+          2026,
+          "ELECTRICAL SYSTEM"
+        ],
+        "month": 24323,
+        "a": 28,
+        "prr": 0.0,
+        "prr_low": 0.722,
+        "score": 0.4207,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 1.01,
+        "prr_low": 0.72,
+        "growth": 3.11,
+        "window_complaints": 28,
+        "recall_probability_36m": 0.4207
+      },
+      "display": {
+        "make": "Chevrolet",
+        "model": "Silverado 1500",
+        "year": 2026,
+        "component": "Electrical System"
+      },
+      "brief": {
+        "headline": "Rising electrical system complaints, 2026 Chevrolet Silverado 1500",
+        "signal_summary": "Complaints about electrical system rose to 28 in 6 months, 3.1 times the prior period. The share is 1.0 times the rate for the same component on other vehicles (95% lower bound 0.7).",
+        "failure_mode": "Narratives most often mention: truck, neutral, press, park, shifted.",
+        "evidence": [
+          {
+            "claim": "28 complaints on electrical system in the 6 months to 2026-12, 1.0 times the share seen across other vehicles.",
+            "odinos": [
+              "11750973",
+              "11756288",
+              "11760341",
+              "11762231",
+              "11764123",
+              "11764619"
+            ]
+          },
+          {
+            "claim": "0 report a crash, 2 a fire, 0 injuries.",
+            "odinos": [
+              "11771812",
+              "11764123"
+            ]
+          },
+          {
+            "claim": "Most cite electrical system; recurring words: truck, neutral, press, park, shifted.",
+            "odinos": [
+              "11771812",
+              "11764123",
+              "11785476",
+              "11765347"
+            ]
+          }
+        ],
+        "severity": "high",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 28,
+        "crashes": 0,
+        "fires": 2,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "truck",
+          "neutral",
+          "press",
+          "park",
+          "shifted",
+          "normally",
+          "shut",
+          "restart"
+        ],
+        "subcomponents": [
+          [
+            "ELECTRICAL SYSTEM",
+            28
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11771812",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": true,
+            "injured": 0,
+            "text": "On October 17, 2026, approximately two minutes after driving smoke started to fill the cabin. It appeared to be coming from behind the rear seat area. I pulled over and could not find the source of the smoke so I drove back home and shut the truck off in my driveway. Almost immediately after shutting the truck off the rear glass on either side of the middle sliding window shattered, but stayed in place. The middle sl\u2026"
+          },
+          {
+            "odino": "11764123",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": true,
+            "injured": 0,
+            "text": "The contact owns a 2026 Chevrolet Silverado 1500. The contact stated that while driving 70 MPH, the vehicle burst into flames. When the Police and emergency services arrived, the vehicle was fully engulfed in flames. The contact stated that an oil change was performed prior to the failure. The fire department extinguished the fire. A Police report was filed. The contact associated the failure with GM Service Update: \u2026"
+          },
+          {
+            "odino": "11785476",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "On Dec 12, 2026, ~6:08 PM, 1,138 mi: pulling in at the foot of my driveway at very low speed, not yet stopped, the transmission shifted itself into Neutral while the truck was still moving, with no input from me. It would not go into Drive or Reverse from Neutral or from Park until I pressed the Start button; then it shifted normally. Auto Stop/Start was on. Whether the engine had auto-stopped is UNKNOWN. No warning \u2026"
+          },
+          {
+            "odino": "11765347",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "No warning lamps or chimes. Truck shut down as I was pulling into my garage. Shifted to neutral on its own and a message on the dash said to put it in park and restart the engine. This event happened on 9/15/26. The truck has 1400 miles on the odometer."
+          },
+          {
+            "odino": "11762231",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Twice under 3200 miles while pulling into driveway on an incline the vehicle shifted to neutral then turned off and began to roll backwards down my driveway.  No codes or CEL came on the display read press start to restart engine so I did that and it started and ran normally until it happened again while pulling into driveway.  I took vehicle to my local chevy dealer they pulled history codes and saw 8 communication \u2026"
+          },
+          {
+            "odino": "11769391",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I am reporting a safety concern involving my 2026 Chevrolet Silverado 1500 High Country equipped with the 6.2L V8 engine. I purchased the vehicle new on August 3, 2026.  The engine has unexpectedly shut off on two separate occasions while the vehicle was still moving at low speed.  The first incident occurred within approximately the first week of ownership, when the truck had less than approximately 1,000 miles on i\u2026"
+          },
+          {
+            "odino": "11764619",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "While driving this 2026 Chevy Silverado, the engine has shut off while driving it. While driving down the road the engine will shut off and a message on the display will show \"Return to Neutral\" and \"Press Start\". This is very dangerous to have a vehicle shut off while driving down the road as it affect my family and other drivers on the road. The vehicle need to be completely stopped to shift to Park, in order to st\u2026"
+          },
+          {
+            "odino": "11765162",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "While driving in a parking lot. Barely applying throttle to move straight forward not turning or driving on a rough road the truck completely shut off all screens went blank and I wasn't able to accelerate. I was able to restart the truck, shift into drive and continue but took a few seconds to realize the issue and properly restart the engine. Thankfully this occurred while in a parking lot without anyone behind me \u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_a58e27934fdb"
+    },
+    {
+      "alert": {
+        "key": [
+          "BMW",
+          "X5",
+          2026,
+          "ELECTRICAL SYSTEM"
+        ],
+        "month": 24323,
+        "a": 9,
+        "prr": 0.0,
+        "prr_low": 0.809,
+        "score": 0.4131,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 1.41,
+        "prr_low": 0.81,
+        "growth": 3.0,
+        "window_complaints": 9,
+        "recall_probability_36m": 0.4131
+      },
+      "display": {
+        "make": "BMW",
+        "model": "X5",
+        "year": 2026,
+        "component": "Electrical System"
+      },
+      "brief": {
+        "headline": "Rising electrical system complaints, 2026 BMW X5",
+        "signal_summary": "Complaints about electrical system rose to 9 in 6 months, 3.0 times the prior period. The share is 1.4 times the rate for the same component on other vehicles (95% lower bound 0.8).",
+        "failure_mode": "Narratives most often mention: sme, xdrive, event, drivetrain, malfunction.",
+        "evidence": [
+          {
+            "claim": "9 complaints on electrical system in the 6 months to 2026-12, 1.4 times the share seen across other vehicles.",
+            "odinos": [
+              "11749186",
+              "11752936",
+              "11754180",
+              "11756521",
+              "11756626",
+              "11757606"
+            ]
+          },
+          {
+            "claim": "1 report a crash, 0 a fire, 9 injuries.",
+            "odinos": [
+              "11754180",
+              "11756626"
+            ]
+          },
+          {
+            "claim": "Most cite electrical system; recurring words: sme, xdrive, event, drivetrain, malfunction.",
+            "odinos": [
+              "11754180",
+              "11756626",
+              "11749186",
+              "11757606"
+            ]
+          }
+        ],
+        "severity": "high",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 9,
+        "crashes": 1,
+        "fires": 0,
+        "injuries": 9,
+        "deaths": 0,
+        "terms": [
+          "sme",
+          "xdrive",
+          "event",
+          "drivetrain",
+          "malfunction",
+          "established",
+          "distinct",
+          "behavior"
+        ],
+        "subcomponents": [
+          [
+            "ELECTRICAL SYSTEM",
+            9
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11754180",
+            "received": "2026-08",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": true,
+            "fire": false,
+            "injured": 8,
+            "text": "I have a 2026 BMW X5 50E. I experienced the same malfunction twice in the same day. The first occurrence was when I was taking my husband to a doctors appointment. While parking the car and when I was almost at a stop the vehicle lurched forward and was stopped by the concrete curb. My husband asked me what happened and I said I don\u00e2\u0080\u0099t know.  The second occurrence was about two hours later after visiting a second do\u2026"
+          },
+          {
+            "odino": "11756626",
+            "received": "2026-08",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 1,
+            "text": "My 2026 BMW X5 xDrive50e experienced a serious freeway safety event involving loss of braking/brake power, loss of vehicle power/functionality, and multiple vehicle warnings/errors. The incident occurred while I was driving on the freeway and substantially affected my ability to safely operate the vehicle. BMW Emergency Services subsequently towed the vehicle to Irvine BMW on 07/09/2026.  Irvine BMW later attributed \u2026"
+          },
+          {
+            "odino": "11749186",
+            "received": "2026-07",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "On July 6, 2026, while my brand-new vehicle (purchased June 10, 2026) was stationary and preconditioning, the high-voltage drivetrain and climate control networks suffered a catastrophic synchronization failure. The vehicle\u00e2\u0080\u0099s internal communication bus network completely crashed, causing the SME (Battery Management System) and IHKA (Climate Control) modules to stop communicating. This software/hardware network drop\u2026"
+          },
+          {
+            "odino": "11757606",
+            "received": "2026-08",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I was driving at 70 mph on the highway when the car suddenly and without warning went into neutral, lost all functionality, and displayed the warning \"Drivetrain Malfunction--Stop Driving Immediately--Call Roadside Assistance.\" I had to drift (barely) to side of a busy highway and exit the vehicle to get to safety.  The dealer review of fault codes include: High-voltage system: No voltage established; No communicatio\u2026"
+          },
+          {
+            "odino": "11776452",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "VEHICLE SAFETY MALFUNCTION & SYSTEM FAULT REPORT CRITICAL SAFETY ALERT: UNCOMMANDED STEERING MALFUNCTION This document constitutes a formal notification of a severe, life-threatening safety defect involving spontaneous, unprompted steering torque commands that forced the vehicle off the road and into oncoming traffic lanes. Vehicle Year / Model: 2026 BMW X5 Date of Report:  Primary System Fault: Driving Assistant Pro\u2026"
+          },
+          {
+            "odino": "11752936",
+            "received": "2026-07",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The driver\u00e2\u0080\u0099s door lock has malfunctioned for the second time. The door became stuck in the locked position and could not be opened normally. There were no warning lights or messages indicating a problem with the door latch or lock system. This creates a serious safety hazard because the driver could be unable to exit the vehicle during an emergency.  The right rear passenger seat belt also does not retract properly\u2026"
+          },
+          {
+            "odino": "11769004",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Vehicle: 2026 BMW X5 xDrive50e (VIN: [your VIN], mileage at delivery: [X])  Shortly after taking delivery on [date] from Ferman BMW in Tampa, FL, I experienced an issue with the hybrid/EV operation: [describe exactly what happens \u00e2\u0080\u0094 e.g., hybrid system warning light, loss of electric drive, unexpected behavior \u00e2\u0080\u0094 be specific and factual].  I reported it immediately to the dealer and to BMW Customer Relations (case \u2026"
+          },
+          {
+            "odino": "11781240",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Encountered drivetrain malfunction error.  Dealership has the vehicle and looking into the problem.  Unable to start the vehicle."
+          }
+        ]
+      },
+      "trace_span": "sp_9912a492a40f"
+    },
+    {
+      "alert": {
+        "key": [
+          "FORD",
+          "EXPLORER",
+          2026,
+          "ELECTRICAL SYSTEM"
+        ],
+        "month": 24323,
+        "a": 11,
+        "prr": 0.0,
+        "prr_low": 0.81,
+        "score": 0.4104,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 1.35,
+        "prr_low": 0.81,
+        "growth": 2.75,
+        "window_complaints": 11,
+        "recall_probability_36m": 0.4104
+      },
+      "display": {
+        "make": "Ford",
+        "model": "Explorer",
+        "year": 2026,
+        "component": "Electrical System"
+      },
+      "brief": {
+        "headline": "Rising electrical system complaints, 2026 Ford Explorer",
+        "signal_summary": "Complaints about electrical system rose to 11 in 6 months, 2.8 times the prior period. The share is 1.4 times the rate for the same component on other vehicles (95% lower bound 0.8).",
+        "failure_mode": "Narratives most often mention: exist, whether, explorers, investigate, malfunction.",
+        "evidence": [
+          {
+            "claim": "11 complaints on electrical system in the 6 months to 2026-12, 1.4 times the share seen across other vehicles.",
+            "odinos": [
+              "11749586",
+              "11751585",
+              "11759096",
+              "11759587",
+              "11762297",
+              "11774330"
+            ]
+          },
+          {
+            "claim": "2 report a crash, 0 a fire, 2 injuries.",
+            "odinos": [
+              "11759587",
+              "11762297",
+              "11778677",
+              "11780187"
+            ]
+          },
+          {
+            "claim": "Most cite electrical system; recurring words: exist, whether, explorers, investigate, malfunction.",
+            "odinos": [
+              "11759587",
+              "11762297",
+              "11778677",
+              "11780187"
+            ]
+          }
+        ],
+        "severity": "high",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 11,
+        "crashes": 2,
+        "fires": 0,
+        "injuries": 2,
+        "deaths": 0,
+        "terms": [
+          "exist",
+          "whether",
+          "explorers",
+          "investigate",
+          "malfunction",
+          "tape",
+          "reached",
+          "move"
+        ],
+        "subcomponents": [
+          [
+            "ELECTRICAL SYSTEM",
+            10
+          ],
+          [
+            "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL",
+            1
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11759587",
+            "received": "2026-08",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": true,
+            "fire": false,
+            "injured": 0,
+            "text": "I had my car in drive in a parking spot. I was ready to go, put the car in drive, DID NOT MOVE but needed to put it in park fast to assist to a child in the back seat. I put it in park pretty fast. Took my seatbelt off and assisted child. It must have not engaged. Car rolled into my office metal mailbox. I 100% put it in park. I took my seatbelt off after so I seen it. It was fast with the gear shift though. Should t\u2026"
+          },
+          {
+            "odino": "11762297",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 1,
+            "text": "On [redacted] around 6:30pm: Car would not go into reverse.  Upon pressing the gas a 2nd time, a loud pop was heard from the back of the car.  The car was then able to drive forward, however, when pressing on the brakes, the rear end of the car would wobble, and the brakes were rubbing and making a loud noise.  I contacted Rich Ford, explained that my car is brand new (2 months), with less than 4,000 miles, and this \u2026"
+          },
+          {
+            "odino": "11778677",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 1,
+            "text": "Driver seat reached 195 degrees Fahrenheit. Ford stated temperature was normal for heated seats and did no repairs. Drivers seat then burned a hole through the seat and burning the jacket of the driver."
+          },
+          {
+            "odino": "11780187",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": true,
+            "fire": false,
+            "injured": 0,
+            "text": "I am writing to formally express my serious concern and dissatisfaction regarding the status of the inspection performed by the Ford Field Service Engineer (which they will not let us talk to or give us his name) at Boulevard Ford on my 2026 Ford Explorer ST. They said the Ford Attorney would be getting back with us.    We have a potentially dangerous safety issue with my Explorer ST. This incident could have had muc\u2026"
+          },
+          {
+            "odino": "11774557",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I purchased a brand-new 2026 Ford Explorer on [redacted]. Approximately five weeks later, I experienced a terrifying and potentially life-threatening malfunction while traveling approximately 70 mph in the left lane of [[redacted]] in [[redacted]].  An 18-wheel tractor-trailer was traveling beside me when, without warning, my Explorer suddenly stopped responding to the accelerator. Multiple warning lights illuminated\u2026"
+          },
+          {
+            "odino": "11759096",
+            "received": "2026-08",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I am reporting a potential safety defect involving the upper steering column shroud and the driver-facing Driver Status Monitor Camera on my 2026 Ford Explorer equipped with BlueCruise.  The upper steering column shroud became extremely loose and will not remain securely attached. The driver-facing camera is mounted in this area. Ford states that BlueCruise uses the driver-facing camera to monitor the driver\u00e2\u0080\u0099s eyes\u2026"
+          },
+          {
+            "odino": "11786104",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "On [redacted], while driving my 2026 Ford Explorer on a highway in [[redacted]], the engine suddenly began shaking severely and nearly stalled. The Check Engine warning light illuminated during the incident.  The unexpected engine malfunction created a significant safety concern, as a sudden loss of engine power or complete engine shutdown at highway speeds could potentially result in a serious collision.  The vehicl\u2026"
+          },
+          {
+            "odino": "11786322",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "On December 17, 2026, upon restarting our 2026 Ford Explorer Tremor, a notification appeared on the center infotainment display indicating that display software was updating. There was no apparent option to pause, cancel, or postpone the update before driving.  Approximately five minutes after beginning to drive, all electronic displays went completely black, including the driver's instrument cluster and speedometer.\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_1a8ebdf85b02"
+    },
+    {
+      "alert": {
+        "key": [
+          "HONDA",
+          "CRV",
+          2026,
+          "ELECTRICAL SYSTEM"
+        ],
+        "month": 24323,
+        "a": 25,
+        "prr": 0.0,
+        "prr_low": 0.782,
+        "score": 0.4047,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 1.11,
+        "prr_low": 0.78,
+        "growth": 1.92,
+        "window_complaints": 25,
+        "recall_probability_36m": 0.4047
+      },
+      "display": {
+        "make": "Honda",
+        "model": "CR-V",
+        "year": 2026,
+        "component": "Electrical System"
+      },
+      "brief": {
+        "headline": "Rising electrical system complaints, 2026 Honda CR-V",
+        "signal_summary": "Complaints about electrical system rose to 25 in 6 months, 1.9 times the prior period. The share is 1.1 times the rate for the same component on other vehicles (95% lower bound 0.8).",
+        "failure_mode": "Narratives most often mention: infotainment, cr-v, carplay, apple, accessible.",
+        "evidence": [
+          {
+            "claim": "25 complaints on electrical system in the 6 months to 2026-12, 1.1 times the share seen across other vehicles.",
+            "odinos": [
+              "11748174",
+              "11752769",
+              "11752924",
+              "11754133",
+              "11762006",
+              "11762532"
+            ]
+          },
+          {
+            "claim": "1 report a crash, 0 a fire, 0 injuries.",
+            "odinos": [
+              "11748174"
+            ]
+          },
+          {
+            "claim": "Most cite electrical system; recurring words: infotainment, cr-v, carplay, apple, accessible.",
+            "odinos": [
+              "11748174",
+              "11766278",
+              "11774497",
+              "11784952"
+            ]
+          }
+        ],
+        "severity": "high",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 25,
+        "crashes": 1,
+        "fires": 0,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "infotainment",
+          "cr-v",
+          "carplay",
+          "apple",
+          "accessible",
+          "navigation",
+          "safety",
+          "phone"
+        ],
+        "subcomponents": [
+          [
+            "ELECTRICAL SYSTEM",
+            24
+          ],
+          [
+            "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL",
+            1
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11748174",
+            "received": "2026-07",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": true,
+            "fire": false,
+            "injured": 0,
+            "text": "Vehicle Information: 2026 Honda CR-V Sport HybridComponent: Power Train / Hydraulic Brakes / Electronic Stability ControlDescription of Incident:On [Date], my 2026 Honda CR-V Sport Hybrid was parked facing uphill on a steep incline. I started the vehicle, depressed the brake pedal, released the electronic parking brake, and shifted into Drive. Upon transitioning to the accelerator, the vehicle failed to hold its posi\u2026"
+          },
+          {
+            "odino": "11766278",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The vehicle's infotainment/display and wireless smartphone projection system is malfunctioning. Specifically, wireless Apple CarPlay can suddenly disconnect while I am driving and the system does not reliably recover or re-establish the connection. When this occurs, Apple CarPlay functions including navigation, maps and audio become unavailable, sometimes for the remainder of the drive. The vehicle and infotainment s\u2026"
+          },
+          {
+            "odino": "11774497",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "When using either Android Auto or Apple CarPlay to connect to the car's infotainment system to view maps and navigation instructions, the system periodically goes dark for a variable length of time. While it will often restart on its own, on occasion the driver must interact with the system to relaunch the navigation screen. During the outage, the loss of navigation instructions is a safety hazard as it forces the dr\u2026"
+          },
+          {
+            "odino": "11784952",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The wireless Apple CarPlay connection in my 2026 Honda CR-V Sport-L Hybrid repeatedly disconnects and the display freezes at specific, recurring locations while driving, most consistently on [[redacted]] at the bridges over [[redacted]]. When the connection drops, the navigation map freezes and then disappears, leaving me without directions in the middle of a route. The problem has existed since the vehicle was new; \u2026"
+          },
+          {
+            "odino": "11777092",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Vehicle: 2026 Honda CR-V EX \u00e2\u0080\u0093 Suspected Electronic Safety Defect  Since purchasing my 2026 Honda CR-V EX in March 2026, I have experienced repeated electronic system malfunctions while driving.  The infotainment display intermittently freezes or turns completely black, including during nighttime driving. When this occurs, the left portion of the driver information center also becomes unresponsive, and steering whee\u2026"
+          },
+          {
+            "odino": "11777363",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "We\u00e2\u0080\u0099ve made numerous attempts to have this issue addressed and resolved. Honda Corporate Customer Service and local dealerships are unable to resolve the issues. The infotainment system, Apple CarPlay , Android Auto , Siri are cut out at times. This leaves the system completely unresponsive and unable to communicate properly via Siri. The maps and messages are inaccessible while connected through the system. The mon\u2026"
+          },
+          {
+            "odino": "11762006",
+            "received": "2026-09",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "The vehicle was purchased Aug 7th and since delivery date the car has been having issues. The primary issue is the infotainment system, the monitor sometimes disconnects from apple CarPlay abruptly. During the use of this feature the navigation system will also disconnect making it unsafe when using navigation. The vehicle has a persistent problem with squeaking and tapping noise coming from the engine Bay Area. When\u2026"
+          },
+          {
+            "odino": "11773241",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "the infotainment screen which has rear view camera systems, collision alerts when backing up, all hands free options- hands\u00e2\u0080\u0091free phone use, navigation, audio streaming, and vehicle settings control for hybrid and general functioning are not accessible"
+          }
+        ]
+      },
+      "trace_span": "sp_1225a1edc86f"
+    },
+    {
+      "alert": {
+        "key": [
+          "VOLKSWAGEN",
+          "ATLAS",
+          2023,
+          "BACK OVER PREVENTION"
+        ],
+        "month": 24323,
+        "a": 9,
+        "prr": 0.0,
+        "prr_low": 2.136,
+        "score": 0.4022,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 3.91,
+        "prr_low": 2.14,
+        "growth": 9.0,
+        "window_complaints": 9,
+        "recall_probability_36m": 0.4022
+      },
+      "display": {
+        "make": "Volkswagen",
+        "model": "Atlas",
+        "year": 2023,
+        "component": "Back Over Prevention"
+      },
+      "brief": {
+        "headline": "Rising back over prevention complaints, 2023 Volkswagen Atlas",
+        "signal_summary": "Complaints about back over prevention rose to 12 in 6 months, 9.0 times the prior period. The share is 3.9 times the rate for the same component on other vehicles (95% lower bound 2.1).",
+        "failure_mode": "Narratives most often mention: infotainment, tpms, warnings, went, longer.",
+        "evidence": [
+          {
+            "claim": "12 complaints on back over prevention in the 6 months to 2026-12, 3.9 times the share seen across other vehicles.",
+            "odinos": [
+              "11772278",
+              "11773931",
+              "11776377",
+              "11779405",
+              "11780607",
+              "11782526"
+            ]
+          },
+          {
+            "claim": "Most cite back over prevention: warnings; recurring words: infotainment, tpms, warnings, went, longer.",
+            "odinos": [
+              "11772278",
+              "11779405",
+              "11779405",
+              "11780607"
+            ]
+          }
+        ],
+        "severity": "routine",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 12,
+        "crashes": 0,
+        "fires": 0,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "infotainment",
+          "tpms",
+          "warnings",
+          "went",
+          "longer",
+          "replacement",
+          "exist",
+          "arrived"
+        ],
+        "subcomponents": [
+          [
+            "BACK OVER PREVENTION: WARNINGS",
+            6
+          ],
+          [
+            "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            5
+          ],
+          [
+            "BACK OVER PREVENTION",
+            1
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11772278",
+            "received": "2026-10",
+            "component": "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I am submitting a safety complaint regarding my 2023 Volkswagen Atlas due to the complete failure of the infotainment/electronic display system, including loss of the rearview backup camera.  The system initially malfunctioned intermittently over several months before failing completely. The screen is now entirely black and nonfunctional. Most concerning, the rearview camera no longer displays an image when the vehic\u2026"
+          },
+          {
+            "odino": "11779405",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION: WARNINGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I have intermittently had issues with the infotainment center screen going black; cutting out CarPlay/navigation/phone access. When this has happened in the past sometimes it is briefly and immediately self corrects, some times it stays off until I am able to stop/turn off car and restart. However, yesterday it went off and will no longer come back on. I have no access to back up camera. I tried a hard radio reset wi\u2026"
+          },
+          {
+            "odino": "11779405",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I have intermittently had issues with the infotainment center screen going black; cutting out CarPlay/navigation/phone access. When this has happened in the past sometimes it is briefly and immediately self corrects, some times it stays off until I am able to stop/turn off car and restart. However, yesterday it went off and will no longer come back on. I have no access to back up camera. I tried a hard radio reset wi\u2026"
+          },
+          {
+            "odino": "11780607",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Back up camera failure and inoperable TPMS due to infotainment system failure.  No warnings, it just quit.  I can\u00e2\u0080\u0099t use the radio or hands free devices, I cannot reset TPMS, backup camera does not work.  I contacted the dealership and the car is just out of warranty.  No recalls exist.  Ongoing issue since August 2026"
+          },
+          {
+            "odino": "11780607",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION: WARNINGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Back up camera failure and inoperable TPMS due to infotainment system failure.  No warnings, it just quit.  I can\u00e2\u0080\u0099t use the radio or hands free devices, I cannot reset TPMS, backup camera does not work.  I contacted the dealership and the car is just out of warranty.  No recalls exist.  Ongoing issue since August 2026"
+          },
+          {
+            "odino": "11773931",
+            "received": "2026-10",
+            "component": "BACK OVER PREVENTION: WARNINGS",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Backup camera screen and all related screen safety features unexpectedly stopped working.  Safety features including backup / rear facing camera, parking assist, and blind spot warnings no longer function and put people and property at risk while maneuvering the vehicle.  There was/is no warning that the systems do not work.  Additionally, the health of children in the backseat is at risk as there is no way to contro\u2026"
+          },
+          {
+            "odino": "11773931",
+            "received": "2026-10",
+            "component": "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Backup camera screen and all related screen safety features unexpectedly stopped working.  Safety features including backup / rear facing camera, parking assist, and blind spot warnings no longer function and put people and property at risk while maneuvering the vehicle.  There was/is no warning that the systems do not work.  Additionally, the health of children in the backseat is at risk as there is no way to contro\u2026"
+          },
+          {
+            "odino": "11776377",
+            "received": "2026-11",
+            "component": "BACK OVER PREVENTION: REARVIEW SYSTEM BRAKING",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Our 2023 Volkswagen Atlas complete Infotainment system stopped working and went blank/black back around [redacted]. This includes all lights, back up camera, and parking collision warnings especially when backing (vehicle in reverse). It has been a safety concern operating the vehicle without the rear back-up camera along with no navigation and other important information contained on the infotainment screen. We have\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_a50d8ec94a90"
+    },
+    {
+      "alert": {
+        "key": [
+          "MAZDA",
+          "CX50",
+          2026,
+          "ELECTRICAL SYSTEM"
+        ],
+        "month": 24323,
+        "a": 10,
+        "prr": 0.0,
+        "prr_low": 0.781,
+        "score": 0.395,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 1.33,
+        "prr_low": 0.78,
+        "growth": 10.0,
+        "window_complaints": 10,
+        "recall_probability_36m": 0.395
+      },
+      "display": {
+        "make": "Mazda",
+        "model": "CX-50",
+        "year": 2026,
+        "component": "Electrical System"
+      },
+      "brief": {
+        "headline": "Rising electrical system complaints, 2026 Mazda CX-50",
+        "signal_summary": "Complaints about electrical system rose to 10 in 6 months, 10.0 times the prior period. The share is 1.3 times the rate for the same component on other vehicles (95% lower bound 0.8).",
+        "failure_mode": "Narratives most often mention: bro, guys, diabolical, cracks, fighting.",
+        "evidence": [
+          {
+            "claim": "10 complaints on electrical system in the 6 months to 2026-12, 1.3 times the share seen across other vehicles.",
+            "odinos": [
+              "11782764",
+              "11782985",
+              "11782988",
+              "11782992",
+              "11782995",
+              "11783061"
+            ]
+          },
+          {
+            "claim": "Most cite electrical system; recurring words: bro, guys, diabolical, cracks, fighting.",
+            "odinos": [
+              "11782985",
+              "11782988",
+              "11783183",
+              "11782995"
+            ]
+          }
+        ],
+        "severity": "routine",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 10,
+        "crashes": 0,
+        "fires": 0,
+        "injuries": 0,
+        "deaths": 0,
+        "terms": [
+          "bro",
+          "guys",
+          "diabolical",
+          "cracks",
+          "fighting",
+          "destroying",
+          "disgusting",
+          "crazy"
+        ],
+        "subcomponents": [
+          [
+            "ELECTRICAL SYSTEM",
+            10
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11782985",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "If you check my other thousands of complaints you will see that I\u00e2\u0080\u0099ve been polite and respectful but I\u00e2\u0080\u0099m tired I can\u00e2\u0080\u0099t go with this [[redacted]] anymore. I\u00e2\u0080\u0099m here again to ask you stop that crazy [[redacted]] of forcing drive assistance on the driver, that\u00e2\u0080\u0099s crazy, that\u00e2\u0080\u0099s diabolical, you are destroying people\u00e2\u0080\u0099s lives and mental health, since your stupid automatic brake regulation approval in 2023, the ca\u2026"
+          },
+          {
+            "odino": "11782988",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "I drive for a living and since 2023 when you pass the automatic brake regulation I have been having fighting against cars 12 [[redacted]] hours a day bc that [[redacted]] keep braking and applying traction on individual wheels making cars very unstable and unsafe. All the [[redacted]] number you post in your website is a complete lie. It\u00e2\u0080\u0099s just numbers from your [[redacted]] diabolical mind. Cars that brakes and to\u2026"
+          },
+          {
+            "odino": "11783183",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Sorry but it seems you are making a heavy effort to prevent people from reporting their safety issues. How do you want a prof of the car bad behaviors allowing only 10MB gif ? I did my best to compress the video and show what exactly is going on. I would like to urge you guys stop this crazy automatic emergency brake regulation. It\u00e2\u0080\u0099s destroying my life and mental health. It\u00e2\u0080\u0099s not safe at all. You can\u00e2\u0080\u0099t force pe\u2026"
+          },
+          {
+            "odino": "11782995",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Bro I just want to know why I\u00e2\u0080\u0099m having to spend 12 [[redacted]] hours of my day fighting against your [[redacted]] mandatory cars interventions that are trying to kill me and others drivers ? [[redacted]} you put just placebo buttons switches to make people think they can disable all that [[redacted]] when they can\u00e2\u0080\u0099t. [[redacted]} you want to use people without paying them to create corrections driving data to tr\u2026"
+          },
+          {
+            "odino": "11783061",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Bro can someone inside this [[redacted]] agency please hear me. This cars are trying to kill me with all this [[redacted]] interventions. I work 12 [[redacted]] hours a day driving a car that is trying to kill because that [[redacted]] stupid automatic brake regulation you guys created. Can you [[redacted]] understand how bad you are affecting people\u00e2\u0080\u0099s lives. Bro you can\u00e2\u0080\u0099t force into people a technology that appl\u2026"
+          },
+          {
+            "odino": "11783338",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "[[redacted]] is the problem with NHTSA bro. Stop this [[redacted]] lobby and leave me alone. Leave me work in peace [[redacted]]. Stop destroying peoples lives bro. Bro [[redacted]] stop with that [[redacted]] applying brake and traction to individual wheels like crazy [[redacted]]. Stop violently turning the [[redacted]] steering wheel for every road inclination and pavement cracks. Stop [[redacted]] cars interventi\u2026"
+          },
+          {
+            "odino": "11782992",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Bro you guys are already rich why don\u00e2\u0080\u0099t you leave people alone and stop forcing them into all this life threatening features. Why do you place placebo buttons switches to make people think they can disable your [[redacted]] crazy computerize interventions. Bro what [[redacted]] world you can call safe a [[redacted]] feature that applies brake and traction while people are driving in a freeway curve at 60 mph and ma\u2026"
+          },
+          {
+            "odino": "11783670",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Check the screenshot attached. This is how Mazda reply after I report their drive assistance features are trying to kill me and asked to shutdown all of that [[redacted]]. They answer is that they can\u00e2\u0080\u0099t turn off \u00e2\u0080\u009csafety\u00e2\u0080\u009d features. Bro what\u00e2\u0080\u0099s wrong with people nowadays [[redacted]]. If it was really safe nobody would be complaining. It\u00e2\u0080\u0099s not about safe. It\u00e2\u0080\u0099s part of their [[redacted]] lobby to collect corr\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_a380e94e37df"
+    },
+    {
+      "alert": {
+        "key": [
+          "HONDA",
+          "ODYSSEY",
+          2026,
+          "ELECTRICAL SYSTEM"
+        ],
+        "month": 24323,
+        "a": 42,
+        "prr": 0.0,
+        "prr_low": 1.443,
+        "score": 0.3934,
+        "method": "model"
+      },
+      "alert_month": "2026-12",
+      "stats": {
+        "prr": 1.86,
+        "prr_low": 1.44,
+        "growth": 21.0,
+        "window_complaints": 42,
+        "recall_probability_36m": 0.3934
+      },
+      "display": {
+        "make": "Honda",
+        "model": "Odyssey",
+        "year": 2026,
+        "component": "Electrical System"
+      },
+      "brief": {
+        "headline": "Rising electrical system complaints, 2026 Honda Odyssey",
+        "signal_summary": "Complaints about electrical system rose to 42 in 6 months, 21.0 times the prior period. The share is 1.9 times the rate for the same component on other vehicles (95% lower bound 1.4).",
+        "failure_mode": "Narratives most often mention: restart, auto, idle, traffic, stop.",
+        "evidence": [
+          {
+            "claim": "42 complaints on electrical system in the 6 months to 2026-12, 1.9 times the share seen across other vehicles.",
+            "odinos": [
+              "11750598",
+              "11750605",
+              "11753569",
+              "11762163",
+              "11763518",
+              "11763755"
+            ]
+          },
+          {
+            "claim": "1 report a crash, 0 a fire, 1 injuries.",
+            "odinos": [
+              "11770287"
+            ]
+          },
+          {
+            "claim": "Most cite electrical system; recurring words: restart, auto, idle, traffic, stop.",
+            "odinos": [
+              "11770287",
+              "11771941",
+              "11772897",
+              "11778254"
+            ]
+          }
+        ],
+        "severity": "high",
+        "recommended_next_step": "Quality engineer to read the cited complaints, check field and warranty data, and decide whether to open an investigation.",
+        "limitations": "Complaints are unverified owner reports. Counts are not adjusted for vehicles in service. This is a signal for review, not a finding.",
+        "status": "draft_for_human_review",
+        "writer": "offline"
+      },
+      "evidence": {
+        "complaints": 42,
+        "crashes": 1,
+        "fires": 0,
+        "injuries": 1,
+        "deaths": 0,
+        "terms": [
+          "restart",
+          "auto",
+          "idle",
+          "traffic",
+          "stop",
+          "off",
+          "start",
+          "rear-end"
+        ],
+        "subcomponents": [
+          [
+            "ELECTRICAL SYSTEM",
+            42
+          ]
+        ],
+        "quotes": [
+          {
+            "odino": "11770287",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": true,
+            "fire": false,
+            "injured": 1,
+            "text": "I was stopped at a red light. When the light turned green, I stepped on the gas pedal to proceed forward. The vehicle suddenly stopped and shifted into Park on its own. The emergency brake light also came on, and the vehicle would not move.   I attempted several times to shift the vehicle back into Drive, but it would not move. I continued shifting between Park and Drive and attempting to release the brake until the \u2026"
+          },
+          {
+            "odino": "11771941",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "On [redacted] my 2026 Honda Odyssey Touring, bought new on [redacted] and driven about 6,000 miles, was stopped at a red light in [[redacted]], with Auto Idle Stop engaged as designed. When the light turned green and I released the brake, the engine did not restart. The transmission shifted itself into Park, and the display showed a message to hold the brake and press D to restart. I followed it, but the vehicle woul\u2026"
+          },
+          {
+            "odino": "11772897",
+            "received": "2026-10",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "Our 2026 Honda Odyssey EX-L repeatedly shuts off completely while stopped at a traffic light or intersection and does not restart on its own. This is not normal Auto Idle Stop operation. When the brake is released, the engine fails to restart; the vehicle must be manually restarted by pushing the ENGINE START/STOP button. This happened four times in the week of October 19, 2026 alone, in addition to earlier occurrenc\u2026"
+          },
+          {
+            "odino": "11778254",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "2026 HONDA ODYSSEY \u00e2\u0080\u0093 INITIAL ENGINE START FAILURE AND AUTO IDLE STOP RESTART FAILURE \u00e2\u0080\u0093 SERIOUS SAFETY CONCERN  My vehicle has TWO distinct, recurring engine starting malfunctions  First noticed approximately 3 weeks after purchase (bought February 16, 2026), initially in a Safeway parking lot when it took 3 button press attempts to \"start\" the vehicle.  1. INITIAL ENGINE START FAILURE: While PARKED, with my foot \u2026"
+          },
+          {
+            "odino": "11778606",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "When I stop at a red light or intersection, the Auto Idle Stop (Auto Start/Stop) feature turns the engine off as designed. When I lift my foot off the brake to go, the engine does not restart on its own. This has happened about 10 times since last 3 months.  To get going again I have to restart with the button. This leaves me stuck in traffic with cars behind me. It puts me and other drivers at risk of being rear-end\u2026"
+          },
+          {
+            "odino": "11780359",
+            "received": "2026-11",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "My 2026 Honda Odyssey has repeatedly failed to restart after the automatic idle-stop system shuts off the engine while stopped at traffic lights. This creates an immediate safety hazard because the vehicle becomes immobilized in active traffic when the light changes and surrounding vehicles begin moving.  On November 24, 2026, this malfunction nearly resulted in a serious rear-end collision. The engine shut off at a \u2026"
+          },
+          {
+            "odino": "11782268",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "While driving my 2026 Honda Odyssey, the Auto Idle Stop system regularly shuts the engine off when coming to a complete stop at traffic lights or intersections. However, when I lift my foot off the brake pedal to proceed forward, the vehicle has sometimes failed to restart.  Instead of restarting, the vehicle stalls completely and automatically shifts into Park. To get the vehicle moving again, I have to keep my foot\u2026"
+          },
+          {
+            "odino": "11785009",
+            "received": "2026-12",
+            "component": "ELECTRICAL SYSTEM",
+            "crash": false,
+            "fire": false,
+            "injured": 0,
+            "text": "My 2026 Honda Odyssey EX-L, purchased in January 2026 and currently having only 11,627 miles, has experienced five separate incidents involving a failure of the Auto Idle Stop system.  During each incident, the engine automatically shut off while stopped at a traffic light and failed to restart when the brake pedal was released. The battery warning light illuminated on the dashboard. I had to manually shift the trans\u2026"
+          }
+        ]
+      },
+      "trace_span": "sp_a076e9bc8cda"
+    }
+  ],
+  "brief_stats": {
+    "published": 12,
+    "offline": 12
+  },
+  "llm": false
+}

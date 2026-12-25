@@ -166,7 +166,14 @@
   Promise.all([getJSON("data/results.json"), getJSON("data/telemetry.json")]).then(function (res) {
     var r = res[0]; if (!r) { document.getElementById("kpis").textContent = "Results not found."; return; }
     ((res[1] && res[1].spans) || []).forEach(function (sp) { spans[sp.id] = sp; });
-    ["score-badge", "watch-badge"].forEach(function (b) { var n = document.getElementById(b); n.textContent = r.badge; n.classList.add(r.badge); });
+    document.querySelectorAll(".avtabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".avtabs button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+        var v = document.getElementById("agents-view"), n = v.cloneNode(false); n.setAttribute("data-kind", b.getAttribute("data-kind"));
+        v.replaceWith(n); if (window.AgentsView) window.AgentsView.mount(n);
+      });
+    });
+    ["score-badge", "watch-badge", "agents-badge"].forEach(function (b) { var n = document.getElementById(b); n.textContent = r.badge; n.classList.add(r.badge); });
     kpis(r); chart("chart-precision", r.curve, "precision", "Precision by alerts per month for the three methods");
     chart("chart-coverage", r.curve, "coverage", "Coverage of later recalls by alerts per month for the three methods");
     scoreTable(r); importances(r); watchlist(r); wireDrawer();

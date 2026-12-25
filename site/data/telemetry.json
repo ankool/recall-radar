@@ -1,0 +1,1172 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-25T01:50:37.934Z",
+  "product": "recall-radar",
+  "run_id": "run_dff1b3402e13",
+  "badge": "SIMULATED",
+  "started": "2026-12-25T01:50:32.444Z",
+  "summary": {
+    "totals": {
+      "spans": 55,
+      "errors": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "duration_ms": 5483.559,
+      "cost_usd": 0.0
+    },
+    "by_stage": {
+      "build": {
+        "spans": 17,
+        "errors": 0,
+        "duration_ms": 974.19,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "testing": {
+        "spans": 3,
+        "errors": 0,
+        "duration_ms": 385.084,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "design": {
+        "spans": 10,
+        "errors": 0,
+        "duration_ms": 4119.702,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "security": {
+        "spans": 24,
+        "errors": 0,
+        "duration_ms": 1.404,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "review": {
+        "spans": 1,
+        "errors": 0,
+        "duration_ms": 3.179,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      }
+    }
+  },
+  "spans": [
+    {
+      "id": "sp_fb929c8d74cf",
+      "name": "ingest_complaints",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:32.444Z",
+      "end": "2026-12-25T01:50:32.887Z",
+      "duration_ms": 442.755,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "steward",
+        "source": "FLAT_CMPL.txt",
+        "complaints": 48241,
+        "series": 6991,
+        "first": "2008-01",
+        "last": "2024-12"
+      }
+    },
+    {
+      "id": "sp_a6989ad513fe",
+      "name": "ingest_recalls",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:32.887Z",
+      "end": "2026-12-25T01:50:32.888Z",
+      "duration_ms": 0.824,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "steward",
+        "source": "FLAT_RCL.txt",
+        "recall_rows": 142,
+        "recalled_series": 141
+      }
+    },
+    {
+      "id": "sp_87eea947c612",
+      "name": "layout_check",
+      "stage": "testing",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:32.888Z",
+      "end": "2026-12-25T01:50:32.900Z",
+      "duration_ms": 12.645,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "steward",
+        "problems": []
+      }
+    },
+    {
+      "id": "sp_3c9df06c358a",
+      "name": "candidate_features",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:32.900Z",
+      "end": "2026-12-25T01:50:33.078Z",
+      "duration_ms": 177.95,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "miner",
+        "window": 6,
+        "min_count": 3,
+        "candidates": 6769,
+        "features": 18
+      }
+    },
+    {
+      "id": "sp_c4a379cd1648",
+      "name": "train_model_2016",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:33.079Z",
+      "end": "2026-12-25T01:50:33.878Z",
+      "duration_ms": 799.589,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2012-12",
+        "rows": 472,
+        "positives": 89,
+        "iterations": 300,
+        "scored": 389
+      }
+    },
+    {
+      "id": "sp_994a5cd1bea0",
+      "name": "train_model_2017",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:33.878Z",
+      "end": "2026-12-25T01:50:33.973Z",
+      "duration_ms": 94.683,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2013-12",
+        "rows": 724,
+        "positives": 154,
+        "iterations": 300,
+        "scored": 483
+      }
+    },
+    {
+      "id": "sp_01ce35e8d665",
+      "name": "train_model_2018",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:33.973Z",
+      "end": "2026-12-25T01:50:34.084Z",
+      "duration_ms": 110.324,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2014-12",
+        "rows": 1040,
+        "positives": 219,
+        "iterations": 300,
+        "scored": 461
+      }
+    },
+    {
+      "id": "sp_d03d7e7f0e19",
+      "name": "train_model_2019",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:34.084Z",
+      "end": "2026-12-25T01:50:34.262Z",
+      "duration_ms": 178.206,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2015-12",
+        "rows": 1381,
+        "positives": 263,
+        "iterations": 222,
+        "scored": 446
+      }
+    },
+    {
+      "id": "sp_53e83122963c",
+      "name": "train_model_2020",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:34.262Z",
+      "end": "2026-12-25T01:50:34.386Z",
+      "duration_ms": 124.087,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2016-12",
+        "rows": 1770,
+        "positives": 344,
+        "iterations": 180,
+        "scored": 601
+      }
+    },
+    {
+      "id": "sp_fafc754083ff",
+      "name": "train_model_2021",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:34.386Z",
+      "end": "2026-12-25T01:50:34.656Z",
+      "duration_ms": 270.175,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2017-12",
+        "rows": 2253,
+        "positives": 438,
+        "iterations": 300,
+        "scored": 655
+      }
+    },
+    {
+      "id": "sp_1b4f6d7e678b",
+      "name": "train_model_2022",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:34.656Z",
+      "end": "2026-12-25T01:50:34.896Z",
+      "duration_ms": 239.806,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2018-12",
+        "rows": 2714,
+        "positives": 529,
+        "iterations": 214,
+        "scored": 755
+      }
+    },
+    {
+      "id": "sp_eba61bec5105",
+      "name": "train_model_2023",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:34.896Z",
+      "end": "2026-12-25T01:50:35.171Z",
+      "duration_ms": 274.741,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2019-12",
+        "rows": 3160,
+        "positives": 608,
+        "iterations": 226,
+        "scored": 818
+      }
+    },
+    {
+      "id": "sp_6fa98db8513b",
+      "name": "train_model_2024",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:35.171Z",
+      "end": "2026-12-25T01:50:35.536Z",
+      "duration_ms": 365.309,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "trainer",
+        "train_until": "2020-12",
+        "rows": 3761,
+        "positives": 728,
+        "iterations": 300,
+        "scored": 780
+      }
+    },
+    {
+      "id": "sp_fa611ccd8ae7",
+      "name": "backtest_held_out",
+      "stage": "testing",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:35.536Z",
+      "end": "2026-12-25T01:50:35.690Z",
+      "duration_ms": 153.739,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "judge",
+        "period": "2016-01..2024-12",
+        "k_per_month": 4,
+        "model_precision": 0.2639,
+        "prr_precision": 0.2604,
+        "count_precision": 0.2535,
+        "model_coverage": 0.8602,
+        "prr_coverage": 0.871,
+        "count_coverage": 0.8495,
+        "lift_ci": [
+          -0.0486,
+          0.066
+        ]
+      }
+    },
+    {
+      "id": "sp_71197396388c",
+      "name": "no_lookahead_check",
+      "stage": "testing",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:35.690Z",
+      "end": "2026-12-25T01:50:35.909Z",
+      "duration_ms": 218.7,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "judge",
+        "cut": "2020-06",
+        "rows_full": 2067,
+        "rows_truncated": 2067,
+        "identical": true
+      }
+    },
+    {
+      "id": "sp_a4454662590b",
+      "name": "train_model_current",
+      "stage": "design",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:35.909Z",
+      "end": "2026-12-25T01:50:37.572Z",
+      "duration_ms": 1662.782,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "scout",
+        "train_until": "2021-12",
+        "rows": 4416,
+        "positives": 884,
+        "iterations": 292,
+        "top_feature": "group_base_rate"
+      }
+    },
+    {
+      "id": "sp_a16c4f1c73c7",
+      "name": "watchlist",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.572Z",
+      "end": "2026-12-25T01:50:37.576Z",
+      "duration_ms": 4.117,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "scout",
+        "recent_alerts": 209,
+        "briefed": 12
+      }
+    },
+    {
+      "id": "sp_f06ac2e4d0c5",
+      "name": "collect_evidence",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.576Z",
+      "end": "2026-12-25T01:50:37.919Z",
+      "duration_ms": 342.144,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "evidence",
+        "alerts": 12,
+        "narratives": 307
+      }
+    },
+    {
+      "id": "sp_ed481f461202",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_887b918093a3",
+      "start": "2026-12-25T01:50:37.919Z",
+      "end": "2026-12-25T01:50:37.919Z",
+      "duration_ms": 0.067,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2021 CASCADE CA2X / SEAT BELTS"
+      }
+    },
+    {
+      "id": "sp_8722b9791c37",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_887b918093a3",
+      "start": "2026-12-25T01:50:37.919Z",
+      "end": "2026-12-25T01:50:37.919Z",
+      "duration_ms": 0.077,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2021 CASCADE CA2X / SEAT BELTS"
+      }
+    },
+    {
+      "id": "sp_887b918093a3",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.919Z",
+      "end": "2026-12-25T01:50:37.919Z",
+      "duration_ms": 0.739,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2021 CASCADE CA2X / SEAT BELTS"
+      }
+    },
+    {
+      "id": "sp_afc40edbb8d2",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_7e194c08ebe0",
+      "start": "2026-12-25T01:50:37.920Z",
+      "end": "2026-12-25T01:50:37.920Z",
+      "duration_ms": 0.044,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2016 HALCYON HA4L / VEHICLE SPEED CONTROL"
+      }
+    },
+    {
+      "id": "sp_c7a8f6641764",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_7e194c08ebe0",
+      "start": "2026-12-25T01:50:37.920Z",
+      "end": "2026-12-25T01:50:37.920Z",
+      "duration_ms": 0.076,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2016 HALCYON HA4L / VEHICLE SPEED CONTROL"
+      }
+    },
+    {
+      "id": "sp_7e194c08ebe0",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.919Z",
+      "end": "2026-12-25T01:50:37.920Z",
+      "duration_ms": 0.59,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2016 HALCYON HA4L / VEHICLE SPEED CONTROL"
+      }
+    },
+    {
+      "id": "sp_e1c656a105b6",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_cb89c05d1e20",
+      "start": "2026-12-25T01:50:37.920Z",
+      "end": "2026-12-25T01:50:37.920Z",
+      "duration_ms": 0.045,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2022 CASCADE CA4X / VISIBILITY"
+      }
+    },
+    {
+      "id": "sp_daf0b3fbeecb",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_cb89c05d1e20",
+      "start": "2026-12-25T01:50:37.920Z",
+      "end": "2026-12-25T01:50:37.921Z",
+      "duration_ms": 0.07,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2022 CASCADE CA4X / VISIBILITY"
+      }
+    },
+    {
+      "id": "sp_cb89c05d1e20",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.920Z",
+      "end": "2026-12-25T01:50:37.921Z",
+      "duration_ms": 0.565,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2022 CASCADE CA4X / VISIBILITY"
+      }
+    },
+    {
+      "id": "sp_bcd0c4726641",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_87b6de2a84bb",
+      "start": "2026-12-25T01:50:37.921Z",
+      "end": "2026-12-25T01:50:37.921Z",
+      "duration_ms": 0.039,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2018 AURELIA AU4S / SUSPENSION"
+      }
+    },
+    {
+      "id": "sp_370351aeb27e",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_87b6de2a84bb",
+      "start": "2026-12-25T01:50:37.921Z",
+      "end": "2026-12-25T01:50:37.921Z",
+      "duration_ms": 0.064,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2018 AURELIA AU4S / SUSPENSION"
+      }
+    },
+    {
+      "id": "sp_87b6de2a84bb",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.921Z",
+      "end": "2026-12-25T01:50:37.921Z",
+      "duration_ms": 0.327,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2018 AURELIA AU4S / SUSPENSION"
+      }
+    },
+    {
+      "id": "sp_15654221527b",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_d412eef2a80b",
+      "start": "2026-12-25T01:50:37.921Z",
+      "end": "2026-12-25T01:50:37.921Z",
+      "duration_ms": 0.038,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2021 CASCADE CA4X / FUEL/PROPULSION SYSTEM"
+      }
+    },
+    {
+      "id": "sp_921609dda6f5",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_d412eef2a80b",
+      "start": "2026-12-25T01:50:37.921Z",
+      "end": "2026-12-25T01:50:37.921Z",
+      "duration_ms": 0.066,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2021 CASCADE CA4X / FUEL/PROPULSION SYSTEM"
+      }
+    },
+    {
+      "id": "sp_d412eef2a80b",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.921Z",
+      "end": "2026-12-25T01:50:37.922Z",
+      "duration_ms": 0.968,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2021 CASCADE CA4X / FUEL/PROPULSION SYSTEM"
+      }
+    },
+    {
+      "id": "sp_dc2d9bc4e409",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_3de7e54c4978",
+      "start": "2026-12-25T01:50:37.922Z",
+      "end": "2026-12-25T01:50:37.922Z",
+      "duration_ms": 0.047,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2021 GALE GA2S / STRUCTURE"
+      }
+    },
+    {
+      "id": "sp_fbd374836d89",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_3de7e54c4978",
+      "start": "2026-12-25T01:50:37.922Z",
+      "end": "2026-12-25T01:50:37.922Z",
+      "duration_ms": 0.069,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2021 GALE GA2S / STRUCTURE"
+      }
+    },
+    {
+      "id": "sp_3de7e54c4978",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.922Z",
+      "end": "2026-12-25T01:50:37.922Z",
+      "duration_ms": 0.419,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2021 GALE GA2S / STRUCTURE"
+      }
+    },
+    {
+      "id": "sp_69a03f651e05",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_cbb4ad5cbc8c",
+      "start": "2026-12-25T01:50:37.923Z",
+      "end": "2026-12-25T01:50:37.923Z",
+      "duration_ms": 0.065,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2022 FJORD FJ6T / STEERING"
+      }
+    },
+    {
+      "id": "sp_5f40b30d314e",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_cbb4ad5cbc8c",
+      "start": "2026-12-25T01:50:37.923Z",
+      "end": "2026-12-25T01:50:37.923Z",
+      "duration_ms": 0.064,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2022 FJORD FJ6T / STEERING"
+      }
+    },
+    {
+      "id": "sp_cbb4ad5cbc8c",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.922Z",
+      "end": "2026-12-25T01:50:37.923Z",
+      "duration_ms": 0.542,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2022 FJORD FJ6T / STEERING"
+      }
+    },
+    {
+      "id": "sp_665340e3f39e",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_a02b399a883d",
+      "start": "2026-12-25T01:50:37.923Z",
+      "end": "2026-12-25T01:50:37.923Z",
+      "duration_ms": 0.04,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2012 FJORD FJ1X / VISIBILITY"
+      }
+    },
+    {
+      "id": "sp_a28efe323d98",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_a02b399a883d",
+      "start": "2026-12-25T01:50:37.923Z",
+      "end": "2026-12-25T01:50:37.923Z",
+      "duration_ms": 0.064,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2012 FJORD FJ1X / VISIBILITY"
+      }
+    },
+    {
+      "id": "sp_a02b399a883d",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.923Z",
+      "end": "2026-12-25T01:50:37.923Z",
+      "duration_ms": 0.564,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2012 FJORD FJ1X / VISIBILITY"
+      }
+    },
+    {
+      "id": "sp_b59d24c4b84b",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_0af5488210dd",
+      "start": "2026-12-25T01:50:37.924Z",
+      "end": "2026-12-25T01:50:37.924Z",
+      "duration_ms": 0.065,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2022 DRAKON DR4T / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_e9521aeb0e68",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_0af5488210dd",
+      "start": "2026-12-25T01:50:37.924Z",
+      "end": "2026-12-25T01:50:37.924Z",
+      "duration_ms": 0.067,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2022 DRAKON DR4T / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_0af5488210dd",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.923Z",
+      "end": "2026-12-25T01:50:37.924Z",
+      "duration_ms": 0.412,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2022 DRAKON DR4T / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_b1a944c04e3b",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_f68cd0253c13",
+      "start": "2026-12-25T01:50:37.924Z",
+      "end": "2026-12-25T01:50:37.924Z",
+      "duration_ms": 0.042,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2014 BOREAL BO5L / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_3adc00b5b0f1",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_f68cd0253c13",
+      "start": "2026-12-25T01:50:37.924Z",
+      "end": "2026-12-25T01:50:37.924Z",
+      "duration_ms": 0.062,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2014 BOREAL BO5L / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_f68cd0253c13",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.924Z",
+      "end": "2026-12-25T01:50:37.924Z",
+      "duration_ms": 0.328,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2014 BOREAL BO5L / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_3cbf30994e89",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_35b2a95a5758",
+      "start": "2026-12-25T01:50:37.925Z",
+      "end": "2026-12-25T01:50:37.925Z",
+      "duration_ms": 0.039,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2009 EMBER EM1T / SEAT BELTS"
+      }
+    },
+    {
+      "id": "sp_83dd8fecb142",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_35b2a95a5758",
+      "start": "2026-12-25T01:50:37.925Z",
+      "end": "2026-12-25T01:50:37.925Z",
+      "duration_ms": 0.092,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2009 EMBER EM1T / SEAT BELTS"
+      }
+    },
+    {
+      "id": "sp_35b2a95a5758",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.924Z",
+      "end": "2026-12-25T01:50:37.925Z",
+      "duration_ms": 0.554,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2009 EMBER EM1T / SEAT BELTS"
+      }
+    },
+    {
+      "id": "sp_f4128d5689a9",
+      "name": "check_evidence",
+      "stage": "security",
+      "parent_id": "sp_c316e7503196",
+      "start": "2026-12-25T01:50:37.925Z",
+      "end": "2026-12-25T01:50:37.925Z",
+      "duration_ms": 0.039,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2016 AURELIA AU4S / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_dbb7bfaf8c53",
+      "name": "check_brief",
+      "stage": "security",
+      "parent_id": "sp_c316e7503196",
+      "start": "2026-12-25T01:50:37.925Z",
+      "end": "2026-12-25T01:50:37.925Z",
+      "duration_ms": 0.063,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "sentinel",
+        "subject": "2016 AURELIA AU4S / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_c316e7503196",
+      "name": "evidence_brief",
+      "stage": "build",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.925Z",
+      "end": "2026-12-25T01:50:37.925Z",
+      "duration_ms": 0.392,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "writer",
+        "subject": "2016 AURELIA AU4S / AIR BAGS"
+      }
+    },
+    {
+      "id": "sp_bf55e86d460f",
+      "name": "export_site_data",
+      "stage": "review",
+      "parent_id": null,
+      "start": "2026-12-25T01:50:37.930Z",
+      "end": "2026-12-25T01:50:37.933Z",
+      "duration_ms": 3.179,
+      "status": "ok",
+      "error": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "model": null,
+      "attrs": {
+        "agent": "publisher",
+        "out": "/tmp/rr-demo"
+      }
+    }
+  ]
+}

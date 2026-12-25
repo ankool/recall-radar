@@ -8,8 +8,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="agents-view.css">
 <link rel="stylesheet" href="styles.css">
-<script src="panel.js" data-base="data/" data-title="Recall Radar" defer></script>
+<script src="panel.js" data-base="data/" data-title="Recall Radar" data-video="media/walkthrough.mp4" data-poster="media/poster.jpg" defer></script>
+<script src="agents-view.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -23,6 +25,19 @@
   </div>
 </header>
 <main id="main" class="wrap">
+  <section aria-labelledby="h-agents">
+    <div class="sechead">
+      <h2 id="h-agents">The agents that run it</h2>
+      <span class="badge" id="agents-badge"></span>
+    </div>
+    <p class="note">An orchestrator runs nine specialist agents on every refresh. Each says how it works: code, an ML model, or an LLM. Select one to open its trace in the side panel.</p>
+    <div class="avtabs" role="tablist" aria-label="Agent view">
+      <button type="button" role="tab" aria-selected="true" data-kind="runtime">Runtime agents</button>
+      <button type="button" role="tab" aria-selected="false" data-kind="sdlc">AI-SDLC agents that built it</button>
+    </div>
+    <div id="agents-view" data-agents-view data-base="data/" data-kind="runtime"></div>
+  </section>
+
   <section aria-labelledby="h-score">
     <div class="sechead">
       <h2 id="h-score">Backtest against recalls that were filed later</h2>

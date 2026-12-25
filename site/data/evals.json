@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-25T00:10:15.756Z",
+  "product": "recall-radar",
+  "suites": [
+    {
+      "suite": "Backtest vs later recalls",
+      "run_id": "eval_b4f427ac86b6",
+      "git_sha": "bd555b898a82",
+      "timestamp": "2026-12-25T00:10:15.750Z",
+      "badge": "MEASURED",
+      "passed": true,
+      "score": 0.6917,
+      "meta": {
+        "k_per_month": 20,
+        "test": "2015-01..2026-12",
+        "horizon_months": 36,
+        "source": "NHTSA ODI flat files",
+        "gate": true
+      },
+      "cases": [
+        {
+          "name": "precision_beats_count_baseline",
+          "score": 0.1926,
+          "threshold": 0.144,
+          "passed": true,
+          "detail": "model 416/2160, count 311/2160, PRR 269/2160",
+          "description": "Share of alerts (20 a month) followed by a recall on the same vehicle and component within 36 months. Threshold: the raw-count baseline.",
+          "stage": "testing"
+        },
+        {
+          "name": "coverage_beats_count_baseline",
+          "score": 0.1246,
+          "threshold": 0.0894,
+          "passed": true,
+          "detail": "model 407/3267, count 292/3267",
+          "description": "Share of recalls filed in the test years that were flagged 1 to 36 months before filing. Threshold: the raw-count baseline.",
+          "stage": "testing"
+        },
+        {
+          "name": "lift_ci_above_zero",
+          "score": 1.0,
+          "threshold": 1.0,
+          "passed": true,
+          "detail": "lift +0.048, 95% CI +0.021 to +0.075",
+          "description": "95% bootstrap interval (resampling months) for model minus baseline precision lies above zero.",
+          "stage": "testing"
+        },
+        {
+          "name": "median_lead_time_6_months",
+          "score": 0.8333,
+          "threshold": 0.5,
+          "passed": true,
+          "detail": "median lead 10 months",
+          "description": "Median months of warning before a recall, scored as months/12 (threshold 6).",
+          "stage": "testing"
+        },
+        {
+          "name": "no_lookahead",
+          "score": 1.0,
+          "threshold": 1.0,
+          "passed": true,
+          "detail": "160054 vs 160054 candidate rows to 2020-12",
+          "description": "Features computed on data cut at a past month match the full-data run exactly.",
+          "stage": "review"
+        },
+        {
+          "name": "brief_guardrail_pass_rate",
+          "score": 1.0,
+          "threshold": 1.0,
+          "passed": true,
+          "detail": "12 of 12 published",
+          "description": "Share of evidence briefs that passed every guardrail (citations, neutral language, no safety determination, PII, human review flag).",
+          "stage": "security"
+        }
+      ]
+    }
+  ]
+}

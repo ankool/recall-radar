@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-25T00:10:15.756Z",
+  "product": "recall-radar",
+  "stages": [
+    {
+      "id": "requirements",
+      "title": "Requirement analysis",
+      "status": "done",
+      "summary": "Problem, users, success measures and non-goals.",
+      "artifacts": [
+        {
+          "title": "Product requirements",
+          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/01-requirements.md",
+          "kind": "doc"
+        }
+      ],
+      "gates": [
+        {
+          "name": "Public data only",
+          "passed": true,
+          "detail": "NHTSA complaints and recalls"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "status": "done",
+      "summary": "Walk-forward gradient-boosted ranker, compared with PRR and raw counts.",
+      "artifacts": [
+        {
+          "title": "Design and decision record",
+          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/02-design.md",
+          "kind": "doc"
+        }
+      ],
+      "gates": [
+        {
+          "name": "Trained only on outcomes known before each test year",
+          "passed": true,
+          "detail": "12 yearly models"
+        },
+        {
+          "name": "No make, model or manufacturer in features",
+          "passed": true,
+          "detail": "18 features"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "status": "done",
+      "summary": "1,981,724 complaints, 539,629 candidate months, 12 briefs.",
+      "artifacts": [
+        {
+          "title": "Build notes",
+          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/03-build.md",
+          "kind": "doc"
+        },
+        {
+          "title": "Source",
+          "href": "https://github.com/ankool/recall-radar/tree/main/recall_radar",
+          "kind": "doc"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "status": "done",
+      "summary": "Held-out backtest 2015-01 on, 20 alerts a month per method.",
+      "artifacts": [
+        {
+          "title": "Test and eval plan",
+          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/04-testing.md",
+          "kind": "doc"
+        }
+      ],
+      "gates": [
+        {
+          "name": "Beats complaint-count baseline",
+          "passed": true,
+          "detail": "precision 0.193 vs 0.144"
+        },
+        {
+          "name": "No look-ahead",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Review",
+      "status": "done",
+      "summary": "Code review, method review and claims review before publishing.",
+      "artifacts": [
+        {
+          "title": "Review checklist",
+          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/05-review.md",
+          "kind": "doc"
+        }
+      ],
+      "gates": [
+        {
+          "name": "Simulated figures labelled",
+          "passed": true,
+          "detail": "MEASURED"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "status": "done",
+      "summary": "Threat model, PII redaction, guardrails on every brief.",
+      "artifacts": [
+        {
+          "title": "Threat model",
+          "href": "https://github.com/ankool/recall-radar/blob/main/docs/sdlc/06-security.md",
+          "kind": "doc"
+        }
+      ],
+      "gates": [
+        {
+          "name": "All briefs passed guardrails",
+          "passed": true,
+          "detail": "0 blocked"
+        }
+      ]
+    }
+  ]
+}
